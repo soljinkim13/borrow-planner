@@ -1,0 +1,23 @@
+# 1일차 공개 범위. 다음 버전을 공개할 때 해당 일차 한 줄만 해제한다.
+/2일차/
+/3일차/
+/로컬자료/
+
+# 환경변수, 실행 데이터 및 가상환경
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+.pytest_cache/
+node_modules/
+
+# 작업용 AI·디자인 자료
+.claude/
+.codex/
+.taste-skill/
+*_프롬프트.md
+*_인수인계.md
