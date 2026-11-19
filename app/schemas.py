@@ -106,6 +106,8 @@ class Candidate(BaseModel):
     booking_url: str | None = None
     phone: str | None = None
     rental_data_mode: DataMode = "live"
+    map_url: str | None = None
+    directions_url: str | None = None
 
 
 class VisitProposal(BaseModel):
@@ -216,6 +218,8 @@ class Plan(VisitProposal):
     phone: str | None = None
     data_mode: DataMode
     rental_data_mode: DataMode = "live"
+    map_url: str | None = None
+    directions_url: str | None = None
     created_at: AwareDatetime
     updated_at: AwareDatetime
 

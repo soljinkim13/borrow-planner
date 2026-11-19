@@ -57,6 +57,8 @@ function sources(item, demo = false) {
   if (demo) return "";
   const digits = item.phone?.replace(/[^0-9+]/g, "");
   return [
+    link(item.map_url, "카카오맵"),
+    link(item.directions_url, "자동차 길찾기"),
     link(item.public_status_url, "구청 대여 현황"),
     link(item.booking_url, "공식 예약 페이지"),
     !item.public_status_url && !item.booking_url ? link(item.source_url, "기관 안내") : "",
@@ -112,6 +114,8 @@ export function resultView(result, selectedId) {
   const { status, candidates, visit_proposals: proposals, issues, missing_fields: missing, origin_options: origins } = result;
   const condition = result.conditions;
   const isDemo = result.data_mode === "demo";
+  const originQuery = condition.origin_query?.trim();
+  const originMap = originQuery ? link("https://map.kakao.com/link/search/" + encodeURIComponent(originQuery), "출발지 지도 검색", "btn sm") : "";
   const windows = condition.pickup_windows ?? [];
   const window = windows[0];
   const heading = `<div class="head"><h2>후보 비교</h2>${tags([
@@ -119,7 +123,7 @@ export function resultView(result, selectedId) {
     window ? `${day(window.start_at)} ${clock(window.start_at)}–${clock(window.end_at)}` : null,
     condition.max_drive_min ? `편도 ${condition.max_drive_min}분 이내` : null,
     condition.borrow_days ? `${condition.borrow_days}일` : null,
-  ])}<button type="button" class="btn sm push" data-action="focus-conditions">조건 변경</button></div>`;
+  ])}<button type="button" class="btn sm push" data-action="focus-conditions">조건 변경</button>${originMap}</div>`;
   const messages = issues.length ? notice("warn", "확인이 필요한 정보가 있습니다",
     [...new Set(issues.map((issue) => issue.message))].join(" ")) : "";
   const placeSelection = origins?.length ? `<div class="card"><h2>출발지 선택</h2><div class="stack">${origins.map((origin) =>

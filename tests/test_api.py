@@ -5,12 +5,13 @@ from datetime import datetime, time, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.parse import unquote
 
 from fastapi.testclient import TestClient
 
 from app.main import create_app
 from app.schemas import KST, now
-from app.tools import Providers
+from app.tools import Providers, kakao_links
 
 
 def future_weekday():
@@ -34,6 +35,12 @@ def conditions():
 
 
 class ToolsTest(unittest.TestCase):
+    def test_map_without_coordinates_uses_search(self):
+        links = kakao_links("서초1동 주민센터", "서울 서초구 사임당로 89", demo=False)
+        self.assertEqual(unquote(links["map_url"]), "https://map.kakao.com/link/search/서울 서초구 사임당로 89")
+        self.assertNotIn("directions_url", links)
+        self.assertFalse(kakao_links("예시 기관", "예시 주소", demo=True))
+
     def test_official_wheelchair_csv_when_share_key_is_unavailable(self):
         with patch.dict(os.environ, {"ESHARE_LIST_KEY": "", "SEOCHO_WHEELCHAIR_CSV": ""}):
             data = Providers("live").tools["find_rental_items"].run(
@@ -99,6 +106,43 @@ class ApiTest(unittest.TestCase):
         module = self.api.get("/ui/app.js")
         self.assertTrue(module.headers["content-type"].startswith("text/javascript"))
         self.assertTrue(self.api.get("/assets/style.css").is_success)
+
+    def test_kakao_links_for_real_candidates_and_saved_plans(self):
+        origin = {"latitude": 37.4844, "longitude": 127.0343}
+        place = {"place_id": "yangjae", "name": "양재역", "address": "서초구", **origin}
+        with (
+            TemporaryDirectory() as directory,
+            patch.dict(os.environ, {"ESHARE_ENABLED": "false"}),
+            patch("app.agent.Interpreter") as interpreter,
+            patch.object(Providers, "place", return_value=[place]),
+            patch.object(Providers, "drive", return_value={"duration_seconds": 600, "distance_m": 2200}),
+            patch.object(Providers, "holidays", return_value=[]),
+        ):
+            interpreter.return_value.select_tools.return_value = ["resolve_place", "find_rental_items"]
+            with TestClient(create_app(Path(directory) / "map.sqlite3", "live")) as client:
+                response = client.post("/api/chat", json={"request_context": conditions()})
+                self.assertEqual(response.status_code, 200, response.text)
+                result = response.json()
+                by_id = {candidate["candidate_id"]: candidate for candidate in result["candidates"]}
+                proposal = next(item for item in result["visit_proposals"] if by_id[item["candidate_id"]]["rental_data_mode"] == "live")
+                candidate = by_id[proposal["candidate_id"]]
+                map_url = unquote(candidate["map_url"])
+                self.assertTrue(map_url.startswith("https://map.kakao.com/link/map/"))
+                self.assertEqual(
+                    unquote(candidate["directions_url"]),
+                    "https://map.kakao.com/link/by/car/출발지,37.4844,127.0343/" + map_url.split("/map/", 1)[1],
+                )
+                for sample in (item for item in result["candidates"] if item["rental_data_mode"] == "demo"):
+                    self.assertIsNone(sample["map_url"])
+                    self.assertIsNone(sample["directions_url"])
+                created = client.post("/api/plans", json={
+                    "session_id": result["session_id"], "run_id": result["run_id"], "proposal_id": proposal["proposal_id"],
+                })
+                self.assertEqual(created.status_code, 201, created.text)
+                plan = created.json()["plan"]
+                self.assertEqual(plan["map_url"], candidate["map_url"])
+                saved = client.get(f"/api/plans/{plan['plan_id']}").json()["plan"]
+                self.assertEqual(saved["directions_url"], candidate["directions_url"])
 
     def test_draft_collision_stock_failure_and_independent_logs(self):
         result = self.chat(request_context=conditions())

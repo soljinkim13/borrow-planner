@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from .llm import Interpreter
 from .schemas import Candidate, ChatRequest, ChatResponse, Context, Issue, KST, Place, ReplanOption, TraceEvent, VisitProposal, now
-from .tools import ITEM_LABELS, Providers, ToolError
+from .tools import ITEM_LABELS, Providers, ToolError, kakao_links
 
 
 QUESTIONS = {
@@ -408,6 +408,10 @@ def judge(run: Run):
         if proposal:
             run.proposals.append(proposal)
         explanations = [f"자동차 {proposal.drive_minutes}분 예상", f"수령 준비 {PICKUP_BUFFER_MIN}분 가정"] if proposal else []
+        rental_mode = row.get("rental_data_mode", "live")
+        geo = run.routing[proposal.proposal_id] if proposal else {
+            "destination": {"longitude": row.get("longitude"), "latitude": row.get("latitude")},
+        }
         run.candidates.append(Candidate(
             candidate_id=row["candidate_id"], item_type=condition.item_type, agency_name=row["agency_name"],
             address=row.get("address"), match_status="excluded" if reason else "needs_confirmation",
@@ -415,7 +419,9 @@ def judge(run: Run):
             confirmation_items=[] if reason else list(dict.fromkeys(checks)), source_as_of=row.get("source_as_of"),
             queried_at=now(), source_url=row["source_url"], public_status_url=row.get("public_status_url"),
             booking_url=row.get("booking_url"), phone=row.get("phone"),
-            rental_data_mode=row.get("rental_data_mode", "live"),
+            rental_data_mode=rental_mode,
+            **kakao_links(row["agency_name"], row.get("address"),
+                          demo=run.providers.mode == "demo" or rental_mode == "demo", **geo),
         ))
     # 날짜 변경 과정에서 같은 기관이 다시 검토되면 최신 판단을 표시한다.
     run.candidates = list({candidate.candidate_id: candidate for candidate in run.candidates}.values())

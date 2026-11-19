@@ -218,6 +218,29 @@ class Coordinates(BaseModel):
         return f"{self.longitude},{self.latitude}"
 
 
+def kakao_links(agency_name: str, address: str | None, *, demo: bool, destination=None, origin=None) -> dict[str, str]:
+    if demo:
+        return {}
+
+    base = "https://map.kakao.com/link"
+    try:
+        point = Coordinates.model_validate(destination)
+    except ValidationError:
+        query = (address or "").strip() or agency_name.strip()
+        return {"map_url": f"{base}/search/{quote(query, safe='')}"} if query else {}
+
+    name = quote(agency_name, safe="")
+    target = f"{name},{point.latitude},{point.longitude}"
+    links = {"map_url": f"{base}/map/{target}"}
+    try:
+        start = Coordinates.model_validate(origin)
+    except ValidationError:
+        return links
+    start_label = quote("출발지", safe="")
+    links["directions_url"] = f"{base}/by/car/{start_label},{start.latitude},{start.longitude}/{target}"
+    return links
+
+
 class DriveInput(BaseModel):
     origin: Coordinates
     destination: Coordinates

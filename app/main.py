@@ -20,7 +20,7 @@ from .schemas import (
     PlanDetail, PlanList, PlanPatch, PlanResult, now,
 )
 from .store import Store
-from .tools import Providers
+from .tools import Providers, kakao_links
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,11 +118,12 @@ def create_app(db_path=None, mode=None):
             phone=candidate.phone, data_mode=chat_result.data_mode, created_at=instant, updated_at=instant,
             rental_data_mode=candidate.rental_data_mode,
         )
+        route = routing.get(proposal.proposal_id)
         saved, warnings = store.save_plan(plan, {
             "conditions": chat_result.conditions.model_dump(mode="json", exclude_none=True),
-            "route": routing.get(proposal.proposal_id),
+            "route": route,
         })
-        return PlanResult(plan=saved, overlap_warnings=warnings)
+        return PlanResult(plan=with_kakao_links(saved, route), overlap_warnings=warnings)
 
     @app.get("/api/plans", response_model=PlanList)
     def list_plans():
@@ -130,8 +131,8 @@ def create_app(db_path=None, mode=None):
 
     @app.get("/api/plans/{plan_id}", response_model=PlanDetail)
     def get_plan(plan_id: str):
-        plan, _ = load_plan(store, plan_id)
-        return PlanDetail(plan=plan)
+        plan, payload = load_plan(store, plan_id)
+        return PlanDetail(plan=with_kakao_links(plan, payload.get("route")))
 
     @app.patch("/api/plans/{plan_id}", response_model=PlanResult)
     def patch_plan(plan_id: str, request: PlanPatch):
@@ -143,7 +144,7 @@ def create_app(db_path=None, mode=None):
             raise HTTPException(404, "계획을 찾을 수 없습니다.") from None
         except RuntimeError:
             raise HTTPException(409, "계획이 변경됐습니다. 최신 계획을 다시 불러와 주세요.") from None
-        return PlanResult(plan=saved, overlap_warnings=warnings)
+        return PlanResult(plan=with_kakao_links(saved, payload.get("route")), overlap_warnings=warnings)
 
     @app.delete("/api/plans/{plan_id}", status_code=204)
     def delete_plan(plan_id: str):
@@ -177,6 +178,15 @@ def load_plan(store, plan_id):
     if result is None:
         raise HTTPException(404, "계획을 찾을 수 없습니다.")
     return result
+
+
+def with_kakao_links(plan: Plan, route: dict | None) -> Plan:
+    links = kakao_links(
+        plan.agency_name, plan.agency_address,
+        demo=plan.data_mode == "demo" or plan.rental_data_mode == "demo",
+        **(route or {}),
+    )
+    return plan.model_copy(update=links)
 
 
 def changed_schedule(plan: Plan, request: PlanPatch, payload: dict, providers: Providers) -> dict:
