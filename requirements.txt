@@ -5,3 +5,4 @@ langgraph==1.2.10
 openai==2.54.0
 python-dotenv==1.2.3
 requests==2.34.2
+tzdata

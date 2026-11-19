@@ -34,18 +34,20 @@ class GraphState(TypedDict):
 
 
 class Run:
-    def __init__(self, providers: Providers, request: ChatRequest, session: str, previous: dict):
+    def __init__(self, providers: Providers, request: ChatRequest, session: str, previous: dict, excluded: str | None):
         self.providers = providers
         self.request = request
         self.session_id = session
         self.run_id = uuid4().hex
         self.conditions = Context.model_validate(previous)
+        self.excluded = excluded
         self.events: list[TraceEvent] = []
         self.issues: list[Issue] = []
         self.missing: list[str] = []
         self.candidates: list[Candidate] = []
         self.proposals: list[VisitProposal] = []
         self.origins: list[Place] = []
+        self.routing: dict = {}
         self.cache: dict = {}
         self.interpreter: Interpreter | None = None
         self.tasks: list[str] = []
@@ -121,7 +123,7 @@ def analyze(run: Run):
     message = run.request.message or ""
     if message.strip() in {EXTRA_DISTRICT, EXTRA_DISTRICT.rstrip(".")}:
         changes["allowed_districts"] = ["관악구"]
-    elif message:
+    elif message and not run.request.action:
         if re.fullmatch(r"(안녕(하세요)?|반가워요)[!. ]*", message):
             run.reply = "안녕하세요. 수동 휠체어 또는 전동드릴의 대여 방문 계획을 만들어 드립니다."
         elif re.fullmatch(r"(사용법|도움말|어떻게 쓰나요)[?!. ]*", message):
@@ -254,7 +256,7 @@ def execute(run: Run):
             })
             run.rows = [row.copy() for row in found["items"]] if found else []
     ids = [row["provider_resource_id"] for row in run.rows
-           if row.get("provider_resource_id")]
+           if row.get("provider_resource_id") and row["candidate_id"] != run.excluded]
     details = []
     for start in range(0, len(ids), 30):
         details.extend(run.tool("get_rental_details", {"provider_resource_ids": ids[start:start + 30]}) or [])
@@ -263,7 +265,7 @@ def execute(run: Run):
         detail = by_id.get(row.get("provider_resource_id"))
         if detail:
             row.update({k: v for k, v in detail.items() if v is not None})
-        elif row.get("provider_resource_id"):
+        elif row.get("provider_resource_id") and row["candidate_id"] != run.excluded:
             run.issue("DETAIL_UNAVAILABLE", "자원의 상세 조건을 확인하지 못했습니다.", row["candidate_id"])
 
 
@@ -366,6 +368,7 @@ def find_visit(run: Run, row: dict, checks: list[str]):
             depart_at=depart, arrive_at=arrive, pickup_end_at=pickup_end, drive_minutes=drive_minutes,
             booking_deadline_at=deadline, estimated_return_date=estimated_return,
         )
+        run.routing[proposal.proposal_id] = {"origin": origin, "destination": destination}
         return proposal, []
     return None, exclusions
 
@@ -376,6 +379,8 @@ def judge(run: Run):
         return
     for row in run.rows:
         reason, checks = [], []
+        if row["candidate_id"] == run.excluded:
+            reason.append("기관 확인에서 품절·예약 거절 또는 방문 불가가 기록됐습니다.")
         if row.get("free") is False:
             reason.append("무료 대여 조건을 충족하지 않습니다.")
         if row.get("active") is False or row.get("deleted"):
@@ -474,7 +479,7 @@ builder.add_edge("response", END)
 graph = builder.compile()
 
 
-def run_chat(providers, request, session, previous):
-    run = Run(providers, request, session, previous)
+def run_chat(providers, request, session, previous, excluded=None):
+    run = Run(providers, request, session, previous, excluded)
     graph.invoke({"run": run})
-    return run.result.model_copy(update={"trace": run.events})
+    return run.result.model_copy(update={"trace": run.events}), run.routing

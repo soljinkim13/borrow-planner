@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>빌려가요</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/ui/app.js" type="module"></script>
+</head>
+<body class="connected">
+<div class="app">
+  <aside class="side">
+    <a href="/" class="logo" data-route><span class="logo-mark" aria-hidden="true">빌</span>빌려가요</a>
+    <nav aria-label="주요 메뉴">
+      <a href="/" data-route>대여 계획 만들기</a>
+      <a href="/plans" data-route>내 계획</a>
+      <a href="/logs" data-route>실행 기록</a>
+    </nav>
+    <span id="connection" class="demo" role="status" hidden></span>
+    <div class="side-foot">
+      <img class="side-art" src="/assets/town.svg" alt="">
+      <p>서초구 공공 대여 · 수동 휠체어 · 전동드릴</p>
+    </div>
+  </aside>
+  <main>
+    <section class="screen" id="planner">
+      <div class="work">
+        <section class="pane cond">
+          <div class="banner"><img src="/assets/town.svg" alt=""><div><p>서초구 공공 대여</p><h1>대여 계획 만들기</h1></div></div>
+          <p class="label" id="item-label">품목</p>
+          <div class="items" role="group" aria-labelledby="item-label">
+            <button type="button" class="item" data-item="manual_wheelchair" aria-pressed="false"><img src="/assets/wheelchair.svg" alt=""><span><b>수동 휠체어</b><small>주민센터 대여</small></span></button>
+            <button type="button" class="item" data-item="electric_drill" aria-pressed="false"><img src="/assets/drill.svg" alt=""><span><b>전동드릴</b><small>공구은행 대여</small></span></button>
+          </div>
+          <form id="conditions" hidden>
+            <p class="label">조건</p>
+            <div class="field"><label for="origin">출발지</label><input id="origin" name="origin" maxlength="200" placeholder="예: 양재역" required></div>
+            <div class="field"><label for="pickup-date">수령 가능 날짜</label><input id="pickup-date" name="pickup_date" type="date" required></div>
+            <div class="grid2">
+              <div class="field"><label for="start-time">가능 시간 시작</label><input id="start-time" name="start_at" type="time" required></div>
+              <div class="field"><label for="end-time">가능 시간 끝</label><input id="end-time" name="end_at" type="time" required></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="deadline-time">필요한 시각 <span class="opt">(선택)</span></label><input id="deadline-time" name="deadline_at" type="time"></div>
+              <div class="field"><label for="drive-limit">편도 상한 <span class="opt">(분)</span></label><input id="drive-limit" name="max_drive_min" type="number" min="1" max="180"></div>
+            </div>
+            <div class="field">
+              <label for="borrow-days">대여 기간</label>
+              <div class="seg" role="group" aria-label="대여 기간 입력 방식">
+                <button type="button" class="on" aria-pressed="true" data-period="days">대여 일수</button><button type="button" aria-pressed="false" data-period="until">사용 종료일</button>
+              </div>
+              <input id="borrow-days" name="borrow_days" type="number" min="1" max="365" placeholder="일수">
+              <input id="needed-until" name="needed_until" type="date" aria-label="사용 종료일" hidden>
+            </div>
+            <div class="grid2" id="wheelchair-fields">
+              <div class="field"><label for="district">이용자 거주 지역</label><select id="district" name="resident_district"><option value="">선택</option><option>서초구</option><option>관악구</option><option>그 외 지역</option></select></div>
+              <div class="field"><label for="role">수령 담당자</label><select id="role" name="collector_role"><option value="">선택</option><option value="self">본인</option><option value="family">가족 보호자</option><option value="care_worker">생활지원사</option><option value="other">그 외</option></select></div>
+            </div>
+            <div id="drill-fields" hidden>
+              <div class="field"><label for="eligibility">생활권</label><input id="eligibility" name="eligibility_context" maxlength="200" placeholder="예: 서초구에서 근무해요"></div>
+              <details class="form-option">
+                <summary>희망 반납 시간 (선택)</summary>
+                <div class="field"><label for="return-date">반납 희망일</label><input id="return-date" name="return_date" type="date"></div>
+                <div class="grid2">
+                  <div class="field"><label for="return-start">반납 가능 시작</label><input id="return-start" name="return_start" type="time"></div>
+                  <div class="field"><label for="return-end">반납 가능 끝</label><input id="return-end" name="return_end" type="time"></div>
+                </div>
+              </details>
+            </div>
+            <details class="form-option" id="alternate">
+              <summary>다른 방문 가능 날짜 (선택)</summary>
+              <div class="field"><label for="alternate-date">같은 시간대에 방문할 수 있는 날짜</label><input id="alternate-date" name="alternate_date" type="date"></div>
+              <label id="region-option"><input type="checkbox" name="expand"> 서초구에 후보가 없으면 관악구까지 찾기</label>
+            </details>
+            <button class="btn pri full" type="submit">계획 찾기</button>
+          </form>
+          <div class="chat">
+            <div class="chat-head"><p class="label">대화</p><button class="btn sm ghost" type="button" id="new-chat">새 대화</button></div>
+            <ol class="msgs" id="messages" aria-live="polite"></ol>
+            <form class="composer" id="composer"><label class="sr" for="message">메시지</label><input id="message" name="message" maxlength="2000" placeholder="예: 차로 25분 안쪽으로 찾아줘" required><button class="btn" type="submit">전송</button></form>
+          </div>
+        </section>
+        <section class="pane" id="results" aria-label="방문안" aria-live="polite">
+          <div class="empty"><img src="/assets/route.svg" alt=""><h2>조건을 입력하면 방문안을 비교해 드려요</h2><p>출발·도착·수령 시각을 함께 확인하세요.</p></div>
+        </section>
+      </div>
+    </section>
+    <section class="screen" id="plans"></section>
+    <section class="screen" id="plan"></section>
+    <section class="screen" id="logs"></section>
+    <section class="screen" id="log"></section>
+  </main>
+</div>
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
+  <form method="dialog">
+    <h2 id="delete-title"></h2>
+    <p class="small" id="delete-copy"></p>
+    <div class="acts end"><button class="btn" value="cancel" autofocus>취소</button><button class="btn danger" value="delete">삭제</button></div>
+  </form>
+</dialog>
+<noscript><p>빌려가요를 사용하려면 JavaScript를 켜 주세요.</p></noscript>
+</body>
+</html>

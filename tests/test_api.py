@@ -1,0 +1,184 @@
+import os
+import unittest
+from contextlib import ExitStack
+from datetime import datetime, time, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+from app.schemas import KST, now
+from app.tools import Providers
+
+
+def future_weekday():
+    day = now().date() + timedelta(days=1)
+    while day.weekday() > 4:
+        day += timedelta(days=1)
+    return datetime.combine(day, time(15), KST)
+
+
+def window(start, minutes=120):
+    return {"start_at": start.isoformat(), "end_at": (start + timedelta(minutes=minutes)).isoformat()}
+
+
+def conditions():
+    start = future_weekday()
+    return {
+        "item_type": "manual_wheelchair", "origin_query": "양재역", "pickup_windows": [window(start)],
+        "needed_by": (start + timedelta(days=7)).isoformat(), "borrow_days": 10,
+        "resident_district": "서초구", "collector_role": "care_worker", "max_drive_min": 25,
+    }
+
+
+class ToolsTest(unittest.TestCase):
+    def test_official_wheelchair_csv_when_share_key_is_unavailable(self):
+        with patch.dict(os.environ, {"ESHARE_LIST_KEY": "", "SEOCHO_WHEELCHAIR_CSV": ""}):
+            data = Providers("live").tools["find_rental_items"].run(
+                item_type="manual_wheelchair", district_codes=["서초구"],
+            )
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["data"]["warnings"][0]["code"], "INVALID_KEY")
+        self.assertEqual(len(data["data"]["items"]), 18)
+        self.assertTrue(all(
+            item["source_as_of"] == "2025-12-12" and "provider_resource_id" not in item
+            for item in data["data"]["items"]
+        ))
+
+    def test_share_demo_bypasses_network_in_live_mode(self):
+        tools = Providers("live", eshare_enabled=False).tools
+        with patch("app.tools.fetch", side_effect=AssertionError("공유누리 네트워크 호출")):
+            result = tools["find_rental_items"].run(item_type="electric_drill", district_codes=["서초구"])
+            self.assertTrue(result["ok"])
+            items = result["data"]["items"]
+            self.assertTrue(items and all(item["rental_data_mode"] == "demo" for item in items))
+            detail = tools["get_rental_details"].run(provider_resource_ids=[items[0]["provider_resource_id"]])
+            self.assertTrue(detail["ok"])
+            self.assertTrue(detail["data"][0]["booking_required"])
+
+
+class ApiTest(unittest.TestCase):
+    def setUp(self):
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        directory = stack.enter_context(TemporaryDirectory())
+        self.api = stack.enter_context(TestClient(create_app(Path(directory) / "test.sqlite3", "demo")))
+
+    def chat(self, **request):
+        response = self.api.post("/api/chat", json=request)
+        self.assertEqual(response.status_code, 200, response.text)
+        return response.json()
+
+    def save(self, result, index=0):
+        response = self.api.post("/api/plans", json={
+            "session_id": result["session_id"], "run_id": result["run_id"],
+            "proposal_id": result["visit_proposals"][index]["proposal_id"],
+        })
+        self.assertEqual(response.status_code, 201, response.text)
+        return response.json()
+
+    def test_clarification_context_and_openapi(self):
+        greeting = self.chat(message="안녕하세요")
+        self.assertEqual(greeting["status"], "answered")
+        self.assertFalse(any(event["tool_name"] for event in greeting["trace"]))
+        initial = self.chat(message="휠체어")
+        self.assertIn("origin_query", initial["missing_fields"])
+        fields = conditions()
+        del fields["item_type"]
+        result = self.chat(session_id=initial["session_id"], request_context=fields)
+        self.assertEqual(result["data_mode"], "demo")
+        self.assertEqual(result["status"], "proposed")
+        self.assertEqual(len(result["visit_proposals"]), 2)
+        self.assertTrue(self.api.get("/openapi.json").is_success)
+
+    def test_frontend_deep_link_and_module_content_type(self):
+        page = self.api.get("/plans")
+        self.assertIn('id="planner"', page.text)
+        module = self.api.get("/ui/app.js")
+        self.assertTrue(module.headers["content-type"].startswith("text/javascript"))
+        self.assertTrue(self.api.get("/assets/style.css").is_success)
+
+    def test_draft_collision_stock_failure_and_independent_logs(self):
+        result = self.chat(request_context=conditions())
+        first = self.save(result)["plan"]
+        duplicate = self.save(result)
+        self.assertEqual(duplicate["overlap_warnings"][0]["plan_id"], first["plan_id"])
+        plan_path = f"/api/plans/{first['plan_id']}"
+        updated = self.api.patch(plan_path, json={
+            "agency_confirmation": {"stock_status": "unavailable", "source": "전화"},
+        })
+        self.assertEqual(updated.status_code, 200, updated.text)
+        result = self.chat(session_id=first["session_id"], action="replan_from_plan", plan_id=first["plan_id"])
+        self.assertEqual(len(result["visit_proposals"]), 1)
+        self.assertNotEqual(result["visit_proposals"][0]["candidate_id"], first["candidate_id"])
+        path = f"/api/logs/{first['session_id']}"
+        log = self.api.get(path).json()
+        sequences = [event["sequence"] for event in log["events"]]
+        self.assertEqual(sequences, list(range(1, len(sequences) + 1)))
+        self.assertEqual(self.api.delete(path).status_code, 204)
+        self.assertEqual(self.api.get(path).status_code, 404)
+        self.assertEqual(self.api.get(plan_path).status_code, 200)
+        self.assertEqual(self.api.delete(plan_path).status_code, 204)
+        self.assertEqual(self.api.get(plan_path).status_code, 404)
+
+    def test_date_before_region_and_source_reuse(self):
+        start = future_weekday()
+        request = conditions()
+        request.update(
+            pickup_windows=[window(start, 5), window(start + timedelta(days=1), 5)],
+            allowed_districts=["관악구"],
+        )
+        result = self.chat(request_context=request)
+        self.assertEqual(result["status"], "no_candidates")
+        replans = [event["message"] for event in result["trace"] if event["event_type"] == "replan"]
+        self.assertEqual(replans, ["허용한 다음 날짜를 검토합니다.", "허용한 관악구로 검색을 확대합니다."])
+        self.assertTrue(any(
+            event["tool_name"] == "find_rental_items" and event["event_type"] == "tool_cache_hit"
+            for event in result["trace"]
+        ))
+
+    def test_schedule_change_clears_confirmation_and_progresses(self):
+        result = self.chat(request_context=conditions())
+        first = self.save(result)["plan"]
+        path = f"/api/plans/{first['plan_id']}"
+        confirmed = self.api.patch(path, json={
+            "plan_status": "confirmed", "agency_confirmation": {"stock_status": "available"},
+        })
+        self.assertTrue(confirmed.is_success, confirmed.text)
+        arrival = datetime.fromisoformat(first["arrive_at"]) + timedelta(minutes=5)
+        changed = self.api.patch(path, json={"requested_pickup_at": arrival.isoformat()})
+        self.assertTrue(changed.is_success, changed.text)
+        proposed = changed.json()["plan"]
+        self.assertEqual(proposed["plan_status"], "draft")
+        self.assertEqual(proposed["agency_confirmation"]["stock_status"], "unknown")
+        self.assertEqual(datetime.fromisoformat(proposed["arrive_at"]), arrival)
+        self.assertTrue(self.api.patch(path, json={"plan_status": "confirmed"}).is_success)
+        self.assertTrue(self.api.patch(path, json={"plan_status": "picked_up"}).is_success)
+        self.assertTrue(self.api.patch(path, json={"plan_status": "returned"}).is_success)
+
+    def test_logging_disabled_and_invalid_dates(self):
+        with patch.dict(os.environ, {"BILLYEOGAYO_LOGGING": "0"}):
+            self.assertEqual(self.chat(message="안녕하세요")["status"], "answered")
+            self.assertEqual(self.api.get("/api/logs").json()["items"], [])
+        invalid = self.api.post("/api/chat", json={"request_context": {
+            "pickup_windows": [{"start_at": "2026-11-18T15:30:00", "end_at": "2026-11-18T15:00:00"}],
+        }})
+        self.assertEqual(invalid.status_code, 422)
+
+    def test_drill_reservation_and_return_window(self):
+        pickup = future_weekday() + timedelta(days=3)
+        while pickup.weekday() > 2:
+            pickup += timedelta(days=1)
+        return_at = pickup + timedelta(days=1)
+        result = self.chat(request_context={
+            "item_type": "electric_drill", "origin_query": "교대역", "pickup_windows": [window(pickup)],
+            "needed_by": (pickup + timedelta(hours=1)).isoformat(),
+            "needed_until": return_at.isoformat(), "eligibility_context": "서초구에 있는 직장에 다닙니다.",
+            "return_window": window(return_at),
+        })
+        self.assertEqual(result["status"], "proposed")
+        visit = result["visit_proposals"][0]
+        self.assertEqual(visit["estimated_return_date"], return_at.date().isoformat())
+        self.assertEqual(datetime.fromisoformat(visit["booking_deadline_at"]).date(), pickup.date() - timedelta(days=2))
