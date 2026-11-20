@@ -2,24 +2,62 @@
 
 가족 보호자와 생활지원사, 주민이 서초구 공공 대여처에서 수동 휠체어나 전동드릴을 빌릴 때 출발·도착·수령 시각이 담긴 방문안을 만드는 서비스다. 기관에 확인한 재고·예약 결과와 반납일을 기록하고, 저장한 방문을 내 일정에 추가할 수 있다.
 
-## 제출 산출물
+## 주요 기능
 
-[개인 GitLab 제출 ZIP](https://lab.ssafy.com/soljinkim13/aicorepjt03/-/raw/master/AI%20%EC%BD%94%EC%96%B4%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B83_%EB%B9%8C%EB%A0%A4%EA%B0%80%EC%9A%94_%EA%B4%91%EC%A3%BC_4%EB%B0%98_%EA%B9%80%EC%A7%84%EC%86%94.zip)
+- **대여처 탐색** — 품목과 출발지, 방문 가능 시간, 대여 기간을 폼이나 대화로 입력한다. 후보가 없으면 사용자가 허용한 다른 날짜와 관악구를 차례대로 탐색한다.
+- **방문안 비교** — 기관별 출발·도착·수령 종료 시각과 편도 이동시간을 비교하고, 확인이 필요한 조건과 제외 사유를 확인한다.
+- **계획 관리** — 방문안을 저장하고 기관 확인 결과와 수령·반납 상태를 기록한다. 품절이나 예약 거절 시 같은 조건에서 다른 대여처를 찾을 수 있다.
+- **실행 기록** — 세션별로 실행 단계, Tool 호출 결과와 재탐색 과정을 조회한다.
+- **심화 기능 F3023** — 저장한 방문안을 일정에 추가한다. 다음 계획을 만들 때 이미 등록한 일정과 겹치지 않는 방문 시간을 찾는다.
 
-| 항목 | 확인 위치 |
+## 기술 스택
+
+| 영역 | 기술 |
 | --- | --- |
-| 요구사항 정의서 | [서비스 범위, 필수·심화 요구사항, 기획 검증](docs/submission/requirements.md) |
-| Agent 설계 문서 | [LangGraph 실행 단계, 재탐색, 대화 맥락과 로깅](docs/submission/agent.md) |
-| Tool 정의서 | [입출력, 실패 처리, 외부 API와 이용 조건](docs/submission/tools.md) |
-| API 명세서 | [경로와 예시](docs/submission/api.md) · [OpenAPI JSON](docs/submission/openapi.json) |
-| 검증 결과 | [대표 시나리오와 캡처](docs/submission/verification.md) · [전체 실행 로그와 검증기록](docs/submission/verification-evidence.json) |
-| 셀프·상호 체크리스트 | 제출 ZIP 루트의 `셀프체크리스트.xlsx`, `상호체크리스트.xlsx` |
-| 구현 소스코드 | [백엔드](app/) · [프론트엔드](frontend/) · [테스트](tests/) |
-| README.md | 프로젝트 개요, 사용 흐름, 실행과 API 설정 |
+| 프론트엔드 | HTML, CSS, JavaScript |
+| 백엔드 | Python, FastAPI, Pydantic, Uvicorn |
+| Agent | LangGraph, SSAFY GMS Claude Haiku 5.5 |
+| 저장소 | SQLite |
+| 외부 연동 | 공유누리, 서초구 공개 대여 자료, 카카오 로컬·미래 운행, 특일 정보, 선택 연동 Google Calendar |
+
+브라우저가 FastAPI에 대여 조건을 보내면 LangGraph가 입력 분석, 조회 계획, Tool 실행, 조건 판단, 응답을 순서대로 처리한다. 실행 기록과 방문 계획, 로컬 일정은 SQLite에 저장한다.
+
+## 폴더 구조
+
+```text
+빌려가요/
+├─ app/                    FastAPI와 Agent
+│  ├─ main.py              API와 웹 화면 진입점
+│  ├─ agent.py             대여처 탐색과 방문안 판단
+│  ├─ tools.py             대여처·장소·이동시간·공휴일 조회
+│  ├─ calendar.py          일정 조회와 등록
+│  ├─ llm.py               SSAFY GMS 연동
+│  ├─ schemas.py           요청·응답 모델
+│  └─ store.py             SQLite 저장소
+├─ data/                   서초구 휠체어 대여 공개자료
+├─ frontend/               웹 화면
+│  ├─ index.html           화면 구조
+│  ├─ assets/              스타일과 이미지
+│  └─ ui/                  이벤트·화면 렌더링·API 호출
+├─ requirements.txt        Python 의존성
+└─ README.md               프로젝트와 실행 방법
+```
+
+## 로컬 실행
+
+Python 3.10 이상이 필요하다. Windows PowerShell에서 저장소 루트로 이동한 뒤 실행한다.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+기본값은 데모 모드다. 별도 키 없이 테스트용 대여처와 이동시간으로 방문 계획을 만들 수 있다. [서비스](http://localhost:8000/) · [Swagger API 문서](http://localhost:8000/docs)
 
 ## 사용 흐름
 
-조건 입력, 후보 비교, 카카오맵 화면은 서초구 공개자료와 카카오 API로 검증했다. 내 일정 화면은 같은 흐름을 데모 대여처로 재현했다. 공유누리 후보의 데이터 출처는 비교 화면에서 확인할 수 있다.
+조건 입력과 후보 비교는 서초구 공개자료와 카카오 API를 사용한 화면이다. 내 일정과 실행 기록은 데모 대여처를 사용했다.
 
 ### 1. 대여 조건 입력
 
@@ -63,47 +101,22 @@
 
 ### 6. 실행 기록 조회
 
-조회와 재탐색이 어떻게 진행됐는지 같은 세션의 실행 기록에서 확인한다. 캡처 시나리오에서는 테스트용 품절 상태를 기록한 뒤 다시 조회했다.
+조회와 재탐색이 어떻게 진행됐는지 같은 세션의 실행 기록에서 확인한다. 각 요청을 펼치면 단계와 Tool별 성공 여부, 소요시간이 표시된다.
 
-![출발지 선택 이후 대여처·공휴일·자동차 경로 Tool이 실행된 기록](docs/screenshots/04-execution-log.png)
+![요청의 분석과 조회 단계, Tool 호출 이력 및 소요시간이 표시된 실행 기록 화면](docs/screenshots/04-execution-log.png)
 
-## 로컬 실행
+## 심화 기능 F3023
 
-Python 3.10 이상을 사용한다. 저장소 루트에서 실행한다.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-[빌려가요](http://localhost:8000/)를 열면 키 없이 데모를 사용할 수 있다. API 요청 형식은 [Swagger](http://localhost:8000/docs)에서 확인한다. 데모와 실연동의 계획·실행 기록은 각각 `demo.sqlite3`와 `live.sqlite3`에 저장한다.
-
-## 구성
-
-| 경로 | 역할 |
-| --- | --- |
-| `app/` | FastAPI, LangGraph, 외부 API Tool, SQLite 저장소 |
-| `frontend/` | 계획 입력, 후보 비교, 내 계획, 주간 일정, 실행 기록 화면 |
-| `data/` | 서초구 휠체어 대여 기관 공개 데이터 |
-| `tests/` | 조회, 계획 관리, 기록 관리, 프론트 응답 검증 |
-
-LangGraph는 분석 → 계획 → 실행 → 판단 → 응답 순서로 조건과 조회 결과를 처리한다. 조건이 부족하면 같은 세션에서 이어서 묻는다. FastAPI는 방문안 생성·대안 탐색을 `/api/chat`에서, 저장 계획과 실행 기록 관리를 `/api/plans`와 `/api/logs`에서 제공한다.
-
-### 심화 기능 F3023 · 일정 조회와 등록
-
-| Tool | 입력 | 동작 |
+| Tool | API | 역할 |
 | --- | --- | --- |
-| `list_calendar_events` | `start_at`, `end_at` | 요청 범위에 겹치는 일정 조회. 방문안 판단과 주간 화면에서 공통 사용 |
-| `register_calendar_event` | `plan_id` | 사용자가 고른 저장 계획의 출발·수령 종료 시각으로 일정 등록 또는 갱신 |
+| `list_calendar_events` | `GET /api/calendar` | 지정한 기간의 일정 조회. 방문안 판단과 주간 화면에서 공통 사용 |
+| `register_calendar_event` | `POST /api/calendar` | `plan_id`로 저장 계획을 불러와 출발부터 수령 종료까지를 일정에 등록 |
 
-두 Tool은 각각 `GET /api/calendar`, `POST /api/calendar`로도 사용할 수 있다. 기본 저장소는 SQLite이며, 캘린더 조회에 실패하면 겹침 확인이 필요하다고 표시한다.
+SQLite가 기본 캘린더다. Google Calendar로 바꿔도 같은 Tool 계약을 사용한다. 로컬 등록과 충돌 회피는 화면과 API에서 검증했다. Google Calendar의 조회·등록·갱신은 모의 응답으로 검증했으며 실제 계정 연결은 확인이 남아 있다.
 
-## 데이터와 환경변수
+## 실연동 설정
 
-실연동은 `.env`에 승인된 키와 `BILLYEOGAYO_MODE=live`를 설정한다. 이 경우에도 `ESHARE_ENABLED=false`이면 공유누리 목록·상세는 데모 응답을 사용한다. 실제 예약·재고는 기관에서 확인한다.
-
-실연동을 사용할 때만 프로젝트 루트에 `.env`를 만들고, 아래 발급 경로에서 받은 값을 서버에 설정한다. [외부 API 발급 조건과 이용 한도](docs/submission/tools.md)
+실연동을 사용할 때 프로젝트 루트에 `.env`를 만들고, 아래 발급 경로에서 받은 값과 `BILLYEOGAYO_MODE=live`를 설정한다. 공유누리 키 승인 전에는 `ESHARE_ENABLED=false`로 두면 목록·상세가 데모 응답으로 동작한다. 데모와 실연동의 데이터는 각각 `demo.sqlite3`와 `live.sqlite3`에 저장된다.
 
 | 환경변수 | 용도 |
 | --- | --- |
@@ -114,13 +127,16 @@ LangGraph는 분석 → 계획 → 실행 → 판단 → 응답 순서로 조건
 | `BILLYEOGAYO_CALENDAR` | 기본값 `local`. 실연동 모드에서 `google`로 설정하면 Google Calendar에서 일정 조회 및 등록 |
 | `GOOGLE_CALENDAR_ID`, `GOOGLE_CALENDAR_ACCESS_TOKEN` | 기본 캘린더 ID는 `primary`. 조회와 쓰기 권한이 있는 OAuth 액세스 토큰 필요. 만료 시 설정에서 토큰 교체. [Google Calendar 이벤트 API](https://developers.google.com/workspace/calendar/api/v3/reference/events) |
 
-Google Calendar를 선택하면 개인 일정의 제목은 **등록된 일정**으로 표시한다. 저장 계획을 변경한 뒤 **내 일정에 반영**을 누르면 Google 일정을 갱신한다. 삭제는 Google Calendar에서 직접 한다. Google 연동의 목록·등록·갱신은 테스트 응답으로 검증했다. 실제 계정 연결은 검증이 남아 있다.
+Google Calendar를 선택한 경우 변경한 계획을 **내 일정에 반영**으로 갱신한다. 삭제는 Google Calendar에서 직접 한다. 공개 쿼터와 실제 발급 계정의 이용 조건을 확인한다. [카카오 API 쿼터](https://developers.kakao.com/docs/ko/getting-started/quota) · [카카오모빌리티 쿼터](https://developers.kakaomobility.com/price/) · [Google Calendar 사용 한도](https://developers.google.com/workspace/calendar/api/guides/quota)
 
 서초구 휠체어 CSV는 2025-12-12 기준 18개 주민센터의 공개 자료로, 이용허락범위 제한이 없다. 앱에서는 위치·연락처와 자료 기준일을 후보 표시에 활용한다. [서초구 휠체어 대여 현황](https://www.data.go.kr/data/15156416/fileData.do)
 
-## 검증 명령
+## 디자인과 사진 출처
 
-```powershell
-.\.venv\Scripts\python.exe tool_check.py --mode demo
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
+직각 테두리와 얇은 구분선으로 입력, 비교표, 방문 일정을 나눴다. 크림색 바탕에 반투명 레이어를 겹치고, 저장과 일정 등록처럼 주요한 행동은 테라코타로 강조했다. 상단에는 서초구 잠원동 전경을, 품목 선택에는 휠체어와 전동드릴 예시 사진을 사용했다. [사진 출처와 라이선스](frontend/assets/photo-sources.txt)
+
+입력 항목의 위계와 포커스 표시는 GOV.UK의 공공서비스 폼을, 기관·위치·예약 안내를 나눠 보여주는 구성은 공유누리의 대여 상세 화면을 참고했다. [GOV.UK 입력 가이드](https://design-system.service.gov.uk/components/text-input/) · [공유누리 물품 상세](https://www.eshare.go.kr/UserPortal/Upv/UprResrcGds/index.do?rsrc_no=CJ07P5114057)
+
+## 최종 산출물
+
+요구사항 정의서, Agent 설계 문서, Tool 정의서, API 명세서, 검증 결과, 셀프·상호 체크리스트, 구현 소스코드, README를 묶었다. [개인 GitLab 제출 ZIP](https://lab.ssafy.com/soljinkim13/aicorepjt03/-/raw/master/AI%20%EC%BD%94%EC%96%B4%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B83_%EB%B9%8C%EB%A0%A4%EA%B0%80%EC%9A%94_%EA%B4%91%EC%A3%BC_4%EB%B0%98_%EA%B9%80%EC%A7%84%EC%86%94.zip)
