@@ -26,7 +26,7 @@ export const clock = (value) => value ? koreaTime.format(new Date(value)) : "—
 const day = (value) => value ? koreaDate.format(new Date(value.length === 10 ? value + "T12:00:00+09:00" : value)) : "미확인";
 const show = (key) => labels[key] || key || "미확인";
 const safeText = (key) => esc(show(key));
-const art = (type) => type === "electric_drill" ? "/assets/drill.svg" : "/assets/wheelchair.svg";
+const art = (type) => type === "electric_drill" ? "/assets/drill-photo.jpg" : "/assets/wheelchair-photo.jpg";
 const pill = (key) => {
   const [color, text] = states[key] || ["neutral", key];
   return `<span class="pill p-${color}">${esc(text)}</span>`;
@@ -81,8 +81,8 @@ export function progress(text) {
   return `<div class="progress" role="status"><span class="spin" aria-hidden="true"></span>${esc(text)}</div>`;
 }
 
-export function empty(illustration, title, detail) {
-  return `<div class="empty"><img src="/assets/${illustration}.svg" alt=""><h2>${esc(title)}</h2><p>${esc(detail)}</p></div>`;
+export function empty(title, detail) {
+  return `<div class="empty"><h2>${esc(title)}</h2><p>${esc(detail)}</p></div>`;
 }
 
 function timeline(visit) {
@@ -206,7 +206,7 @@ export function plansView(items, filter) {
       <div><div class="small">수령</div>${day(plan.pickup_date)} ${clock(plan.arrive_at)}</div>
       <div class="chips">${pill(plan.plan_status)}${plan.agency_confirmation.booking_status !== "unknown" ? confirmationPill("booking_status", plan.agency_confirmation.booking_status) : ""}</div>
       <div><div class="small">반납일</div>${day(plan.confirmed_return_date)}</div><span class="chev">›</span></a>`).join("")}</div>` :
-      empty("calendar", items.length ? "이 상태의 계획이 없습니다" : "저장한 계획이 없습니다", items.length ? "다른 진행 상태를 확인해 보세요." : "후보를 비교하고 방문안을 저장하면 여기에 모여요.")}`);
+      empty(items.length ? "이 상태의 계획이 없습니다" : "저장한 계획이 없습니다", items.length ? "다른 진행 상태를 확인해 보세요." : "후보를 비교하고 방문안을 저장하면 여기에 모여요.")}`);
 }
 
 export function calendarView(items, dates, previous, next, today, source) {
@@ -302,7 +302,7 @@ export function logsView(items) {
     <img src="/assets/notebook.svg" alt=""><div class="t">${esc(log.summary)}</div>
     <div><div class="small">시작</div>${day(log.started_at)} ${clock(log.started_at)}</div><div>${pill(log.last_status)}</div>
     <div class="small">실행 ${esc(log.run_count)}회</div><span class="chev">›</span></a>`).join("")}</div>` :
-      empty("notebook", "기록된 실행이 없습니다", "대여처를 찾으면 조회 과정이 여기에 기록돼요.")}`);
+      empty("기록된 실행이 없습니다", "대여처를 찾으면 조회 과정이 여기에 기록돼요.")}`);
 }
 
 export function logView(log) {

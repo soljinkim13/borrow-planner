@@ -1,0 +1,248 @@
+/* Civic lending surfaces. Alpha is applied to fills, keeping text and focus rings legible. */
+.connected {
+  --bg: #f4efe8;
+  --panel: rgb(107 65 46 / 7%);
+  --surface: rgb(255 255 255 / 66%);
+  --ink: #251d19;
+  --muted: #5f5048;
+  --line: rgb(65 37 27 / 18%);
+  --line-2: rgb(65 37 27 / 40%);
+  --accent: #8f3b27;
+  --accent-hover: #703321;
+  --accent-soft: rgb(153 68 41 / 10%);
+  --accent-ink: #fff8f3;
+  --ok: #305139;
+  --ok-soft: rgb(66 108 70 / 12%);
+  --warn: #744718;
+  --warn-soft: rgb(174 115 31 / 14%);
+  --danger: #8b2d28;
+  --danger-soft: rgb(154 49 43 / 12%);
+  --off: #61544d;
+  --off-soft: rgb(82 61 49 / 8%);
+  --r: 0px;
+  --r-sm: 0px;
+  --shadow: none;
+  --gutter: clamp(18px, 3vw, 42px);
+  font-size: 15px;
+  line-height: 1.55;
+  accent-color: var(--accent);
+}
+
+.connected *, .connected *::before, .connected *::after { border-radius: 0; }
+.connected :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 0; }
+.connected h1, .connected h2, .connected h3, .connected .btn { word-break: keep-all; }
+.connected p { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* The street photo locates the service. Form and decision areas stay on plain surfaces. */
+.connected .app { grid-template-columns: minmax(0, 1fr); }
+.connected .side {
+  background: rgb(255 251 245 / 56%);
+  gap: 10px 18px;
+  padding: 15px 18px;
+}
+.connected .logo {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -.055em;
+}
+.connected .logo-mark {
+  width: 34px;
+  height: 34px;
+  background: rgb(129 48 28 / 97%);
+  color: var(--accent-ink);
+  font-size: 16px;
+}
+.connected .side nav { gap: 4px; }
+.connected .side nav a {
+  border: 0;
+  border-radius: 0;
+  padding: 9px 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.connected .side nav a:hover { background: var(--panel); color: var(--ink); }
+.connected .side nav a.on {
+  background: var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--accent);
+  font-weight: 750;
+}
+.connected .side .demo {
+  width: fit-content;
+  margin: 0;
+  padding: 3px 8px;
+  border-color: rgb(133 76 23 / 29%);
+}
+.side-foot p { margin: 0 0 5px; }
+.side-foot a { color: var(--muted); font-size: 12px; text-underline-offset: 3px; }
+
+.lending-banner {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: end;
+  min-height: 200px;
+  background: #362721;
+  color: #fff8f2;
+  overflow: hidden;
+}
+.district-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 63%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  opacity: .82;
+}
+.lending-banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #362721 26%, rgb(54 39 33 / 94%) 40%, rgb(48 30 24 / 25%) 72%, rgb(48 30 24 / 12%));
+}
+.banner-copy { padding: 28px var(--gutter); max-width: 620px; }
+.banner-copy p { margin: 0; color: rgb(255 238 223 / 90%); font-size: 14px; font-weight: 650; }
+.banner-copy h1 { margin: 3px 0 7px; font-size: clamp(26px, 3.1vw, 41px); line-height: 1.15; letter-spacing: -.055em; }
+.banner-copy .banner-detail { font-weight: 450; }
+.district-caption {
+  position: absolute;
+  inset: auto 16px 12px auto;
+  padding: 3px 7px;
+  color: #fff8f2;
+  background: rgb(42 27 22 / 77%);
+  font-size: 11px;
+}
+.connected #planner:has(#results .head) .lending-banner { min-height: 125px; }
+.connected #planner:has(#results .head) .banner-copy { padding-block: 19px; }
+.connected #planner:has(#results .head) .banner-copy h1 { font-size: clamp(24px, 2.4vw, 34px); }
+
+/* The form and candidate list are the two regions of the planning workspace. */
+.connected .work { align-items: start; min-height: 0; }
+.connected .pane { padding: 25px var(--gutter) 36px; }
+.connected .pane.cond { background: rgb(255 253 249 / 49%); }
+.form-title {
+  margin: 0 0 12px;
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.connected .items { gap: 10px; margin-bottom: 22px; }
+.connected .item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  background: rgb(255 255 255 / 56%);
+}
+.item-photo {
+  display: block;
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+  background: rgb(113 75 53 / 11%);
+  border-bottom: 1px solid var(--line);
+}
+.connected .item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: saturate(.55);
+  opacity: .89;
+}
+.item-copy { display: block; padding: 9px 9px 10px; }
+.connected .item b { font-size: 15px; letter-spacing: -.025em; word-break: keep-all; }
+.connected .item small { display: block; font-size: 12px; }
+.connected .item:hover { background: var(--panel); }
+.connected .item.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.connected .item.on b { color: var(--accent); }
+.connected .chat-head { margin-bottom: 8px; }
+.connected .chat-head .form-title { margin: 0; }
+.connected .msg.me, .connected .msg.ai, .connected .sgrid div { border-radius: 0; }
+.connected .field label { font-size: 13px; color: var(--ink); }
+.connected .field input,
+.connected .field select,
+.connected .field textarea,
+.connected .composer input { background: rgb(255 255 255 / 73%); color: var(--ink); min-height: 41px; }
+.connected .btn { min-height: 40px; }
+.connected .btn.sm { min-height: 35px; }
+.connected .btn.pri {
+  background: rgb(143 59 39 / 97%);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.connected .btn.pri:hover { background: var(--accent-hover); }
+.connected .seg button, .connected .filters button { background: var(--surface); }
+.connected .seg button.on, .connected .filters button.on { background: rgb(64 41 32 / 94%); }
+.connected .detail, .connected .hero, .connected .card, .connected .agenda { box-shadow: none; }
+.connected :is(.thumb, .hero img, .lrow img) { object-fit: cover; border: 1px solid var(--line); opacity: .90; filter: saturate(.62); }
+.connected .pill::before { width: 5px; height: 5px; }
+.connected .head h2 { color: var(--ink); font-size: 23px; letter-spacing: -.04em; }
+.connected .answer { border-left-width: 3px; }
+.connected .timeline { gap: 8px; margin-top: 18px; }
+.connected .timeline div { border-top-width: 2px; }
+.connected .timeline div::before { top: -5px; width: 8px; height: 8px; border: 0; border-radius: 0; background: var(--accent); }
+.connected .timeline div:last-child::before { background: var(--ok); }
+.connected .timeline b { font-size: clamp(19px, 2.3vw, 28px); line-height: 1.25; }
+.connected .run table th,
+.connected .trace table th { background: var(--panel); }
+.connected .agenda-head h2 { font-variant-numeric: tabular-nums; }
+.connected .agenda-visit { background: var(--accent-soft); }
+.connected dialog.dialog { border: 1px solid var(--line-2); border-radius: 0; background: rgb(255 249 242 / 97%); color: var(--ink); }
+
+.connected #results:has(> .visit-empty) { display: block; align-content: start; }
+.connected .empty { border: 1px solid var(--line); background: var(--surface); }
+.connected .visit-empty { text-align: left; padding: clamp(16px, 3vw, 32px); }
+.visit-empty h2 { font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.045em; line-height: 1.2; }
+.visit-empty p { margin: 10px 0 22px; }
+.preview-timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.preview-timeline li { border-top: 2px solid var(--line-2); padding-top: 8px; min-width: 0; }
+.preview-timeline span { display: block; color: var(--muted); font-size: 13px; }
+.preview-timeline b { font-size: 21px; font-weight: 600; color: var(--muted); }
+.visit-empty .preview-note { margin: 18px 0 0; padding: 11px 12px; background: var(--accent-soft); font-size: 13px; color: var(--ink); }
+.preview-note strong { margin-right: 5px; color: var(--accent); }
+
+@media (min-width: 900px) {
+  .connected .app { grid-template-columns: 184px minmax(0, 1fr); }
+  .connected .side { padding: 23px 14px 20px; gap: 16px; }
+  .connected .side nav a.on { box-shadow: inset 2px 0 0 var(--accent); }
+  .connected .side-foot { padding-top: 12px; border-top: 1px solid var(--line); }
+}
+@media (min-width: 1100px) {
+  .connected .work { grid-template-columns: minmax(305px, 34%) minmax(0, 1fr); align-items: stretch; }
+  .connected .work .pane { padding-inline: clamp(16px, 2.25vw, 34px); }
+  .connected .pane.cond { border-right: 1px solid var(--line); }
+  .connected #planner:has(#conditions:not([hidden])) .lending-banner { min-height: 125px; }
+  .connected #planner:has(#conditions:not([hidden])) .banner-copy { padding-block: 19px; }
+  .connected #planner:has(#conditions:not([hidden])) .banner-copy h1 { font-size: clamp(24px, 2.4vw, 34px); }
+}
+@media (max-width: 700px) {
+  .connected .side { gap: 6px; }
+  .connected .side nav { order: 3; flex: 0 0 100%; }
+  .connected .side nav a { padding-inline: 8px; min-height: 40px; }
+  .connected .side .demo { margin-left: auto; }
+  .lending-banner { min-height: 166px; }
+  .district-photo { width: 100%; object-position: center; opacity: .64; }
+  .lending-banner::before { background: rgb(52 35 28 / 56%); }
+  .banner-copy { padding: 18px var(--gutter) 22px; }
+  .banner-copy .banner-detail { font-size: 13px; }
+  .district-caption { display: none; }
+  .connected .pane { padding-block: 19px 23px; }
+  .connected .cands tr.sel { background: var(--accent-soft); border-inline-start: 3px solid var(--accent); }
+  .connected .cands tr.sel td { background: transparent; box-shadow: none; }
+}
+@media (min-width: 1100px) and (max-width: 1299px) {
+  .connected .cands :is(th,td) { padding-inline: 6px; }
+}

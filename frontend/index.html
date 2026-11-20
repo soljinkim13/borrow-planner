@@ -6,6 +6,7 @@
   <title>빌려가요</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/lending.css">
   <script src="/ui/app.js" type="module"></script>
 </head>
 <body class="connected">
@@ -20,22 +21,30 @@
     </nav>
     <span id="connection" class="demo" role="status" hidden></span>
     <div class="side-foot">
-      <img class="side-art" src="/assets/town.svg" alt="">
-      <p>서초구 공공 대여 · 수동 휠체어 · 전동드릴</p>
+      <p>서울 서초구 공공 대여</p>
+      <a href="/assets/photo-sources.txt" target="_blank" rel="noopener">사진 출처</a>
     </div>
   </aside>
   <main>
-    <section class="screen" id="planner">
+    <section class="screen" id="planner" data-ui>
+      <header class="lending-banner">
+        <img class="district-photo" src="/assets/seocho-skyline.jpg" alt="" fetchpriority="high">
+        <div class="banner-copy">
+          <p>서울 서초구 · 공공물품 대여</p>
+          <h1>대여 계획 만들기</h1>
+          <p class="banner-detail">대여처를 찾고, 이동시간을 비교해 받으러 갈 시간을 정하세요.</p>
+        </div>
+        <span class="district-caption" aria-hidden="true">한강에서 본 서초구 잠원동</span>
+      </header>
       <div class="work">
         <section class="pane cond">
-          <div class="banner"><img src="/assets/town.svg" alt=""><div><p>서초구 공공 대여</p><h1>대여 계획 만들기</h1></div></div>
-          <p class="label" id="item-label">품목</p>
+          <h2 class="form-title" id="item-label">대여 품목</h2>
           <div class="items" role="group" aria-labelledby="item-label">
-            <button type="button" class="item" data-item="manual_wheelchair" aria-pressed="false"><img src="/assets/wheelchair.svg" alt=""><span><b>수동 휠체어</b><small>주민센터 대여</small></span></button>
-            <button type="button" class="item" data-item="electric_drill" aria-pressed="false"><img src="/assets/drill.svg" alt=""><span><b>전동드릴</b><small>공구은행 대여</small></span></button>
+            <button type="button" class="item" data-item="manual_wheelchair" aria-pressed="false"><span class="item-photo"><img src="/assets/wheelchair-photo.jpg" alt=""></span><span class="item-copy"><b>수동 휠체어</b><small>주민센터 대여</small></span></button>
+            <button type="button" class="item" data-item="electric_drill" aria-pressed="false"><span class="item-photo"><img src="/assets/drill-photo.jpg" alt=""></span><span class="item-copy"><b>전동드릴</b><small>공구은행 대여</small></span></button>
           </div>
           <form id="conditions" hidden>
-            <p class="label">조건</p>
+            <h2 class="form-title">방문 조건</h2>
             <div class="field"><label for="origin">출발지</label><input id="origin" name="origin" maxlength="200" placeholder="예: 양재역" required></div>
             <div class="field"><label for="pickup-date">수령 가능 날짜</label><input id="pickup-date" name="pickup_date" type="date" required></div>
             <div class="grid2">
@@ -77,14 +86,23 @@
             <button class="btn pri full" type="submit">계획 찾기</button>
           </form>
           <div class="chat">
-            <div class="chat-head"><p class="label">대화</p><button class="btn sm ghost" type="button" id="new-chat">새 대화</button></div>
+            <div class="chat-head"><h2 class="form-title">대화로 요청</h2><button class="btn sm ghost" type="button" id="new-chat">새 대화</button></div>
             <ol class="msgs" id="messages" aria-live="polite"></ol>
             <form class="composer" id="composer"><label class="sr" for="message">메시지</label><input id="message" name="message" maxlength="2000" placeholder="예: 차로 25분 안쪽으로 찾아줘" required><button class="btn" type="submit">전송</button></form>
           </div>
         </section>
         <section class="pane" id="results" aria-label="방문안" aria-live="polite">
           <div id="result-feedback"></div>
-          <div class="empty"><img src="/assets/route.svg" alt=""><h2>조건을 입력하면 방문안을 비교해 드려요</h2><p>출발·도착·수령 시각을 함께 확인하세요.</p></div>
+          <div class="empty visit-empty">
+            <h2>방문안 비교</h2>
+            <p>품목과 방문 조건을 입력하면 기관별 수령 일정을 이곳에서 비교할 수 있어요.</p>
+            <ol class="preview-timeline" aria-label="방문안에 표시되는 시간">
+              <li><span>출발</span><b>—</b></li>
+              <li><span>기관 도착</span><b>—</b></li>
+              <li><span>수령 종료</span><b>—</b></li>
+            </ol>
+            <p class="preview-note"><strong>방문 전 확인</strong> 재고와 대리 수령 여부는 기관에 문의해 주세요.</p>
+          </div>
         </section>
       </div>
     </section>

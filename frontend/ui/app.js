@@ -174,7 +174,7 @@ async function sendChat(payload, label, updateConditions, clearInput = false) {
       const reply = await api("/api/chat", { method: "POST", body: { session_id: state.chat?.session_id, ...payload } });
       recordChat(reply, label, updateConditions);
       if (clearInput) composer.reset();
-      if (routeVersion === state.routeVersion && matchMedia("(max-width:1179px)").matches) {
+      if (routeVersion === state.routeVersion && matchMedia("(max-width:1099px)").matches) {
         results.scrollIntoView({ block: "start" });
       }
     } finally {
