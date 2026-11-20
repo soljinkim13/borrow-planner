@@ -1,0 +1,2647 @@
+{
+  "project": "빌려가요",
+  "checked_at": "2026-11-20T11:31+09:00",
+  "scenarios": {
+    "조건 충족": {
+      "expected_status": "proposed",
+      "actual_status": "proposed",
+      "elapsed_ms": 55,
+      "difference": "없음",
+      "verification": "방문안의 출발·도착·수령 종료 시각을 대조",
+      "request": {
+        "request_context": {
+          "item_type": "manual_wheelchair",
+          "origin_query": "양재역",
+          "pickup_windows": [
+            {
+              "start_at": "2026-11-23T14:00:00+09:00",
+              "end_at": "2026-11-23T16:00:00+09:00"
+            }
+          ],
+          "needed_by": "2026-11-27T14:00:00+09:00",
+          "borrow_days": 2,
+          "resident_district": "서초구",
+          "collector_role": "care_worker",
+          "max_drive_min": 25
+        }
+      },
+      "response": {
+        "session_id": "7da43465a2d04109a972e2ac037e884e",
+        "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+        "status": "proposed",
+        "answer": "데모 데이터 · 방문 계획 2건을 찾았습니다. 기관 확인 항목을 확인해 주세요. 보조기기 선택과 사용은 전문가와 상담해 주세요.",
+        "conditions": {
+          "item_type": "manual_wheelchair",
+          "origin_query": "양재역",
+          "origin_place_id": null,
+          "pickup_windows": [
+            {
+              "start_at": "2026-11-23T14:00:00+09:00",
+              "end_at": "2026-11-23T16:00:00+09:00"
+            }
+          ],
+          "needed_by": "2026-11-27T14:00:00+09:00",
+          "borrow_days": 2,
+          "needed_until": null,
+          "resident_district": "서초구",
+          "collector_role": "care_worker",
+          "eligibility_context": null,
+          "return_window": null,
+          "max_drive_min": 25,
+          "allowed_districts": null
+        },
+        "data_mode": "demo",
+        "candidates": [
+          {
+            "candidate_id": "demo-wheelchair-650-1",
+            "item_type": "manual_wheelchair",
+            "agency_name": "서초구 데모 대여처 1",
+            "address": "서초구 예시 주소 1",
+            "match_status": "needs_confirmation",
+            "reasons": [
+              "자동차 18분 예상",
+              "수령 준비 10분 가정"
+            ],
+            "confirmation_items": [
+              "현재 재고",
+              "대리 수령 가능 여부"
+            ],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.267377+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          },
+          {
+            "candidate_id": "demo-wheelchair-650-2",
+            "item_type": "manual_wheelchair",
+            "agency_name": "서초구 데모 대여처 2",
+            "address": "서초구 예시 주소 2",
+            "match_status": "needs_confirmation",
+            "reasons": [
+              "자동차 18분 예상",
+              "수령 준비 10분 가정"
+            ],
+            "confirmation_items": [
+              "현재 재고",
+              "대리 수령 가능 여부"
+            ],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.267377+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          }
+        ],
+        "visit_proposals": [
+          {
+            "proposal_id": "7f0f9ac568974b63b603b3bf261bbf95",
+            "candidate_id": "demo-wheelchair-650-1",
+            "pickup_date": "2026-11-23",
+            "depart_at": "2026-11-23T14:00:00+09:00",
+            "arrive_at": "2026-11-23T14:18:00+09:00",
+            "pickup_end_at": "2026-11-23T14:28:00+09:00",
+            "drive_minutes": 18,
+            "booking_deadline_at": null,
+            "estimated_return_date": null
+          },
+          {
+            "proposal_id": "d59011d6eb4d4e07a2b4897b6a5c9f38",
+            "candidate_id": "demo-wheelchair-650-2",
+            "pickup_date": "2026-11-23",
+            "depart_at": "2026-11-23T14:00:00+09:00",
+            "arrive_at": "2026-11-23T14:18:00+09:00",
+            "pickup_end_at": "2026-11-23T14:28:00+09:00",
+            "drive_minutes": 18,
+            "booking_deadline_at": null,
+            "estimated_return_date": null
+          }
+        ],
+        "trace": [
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 1,
+            "timestamp": "2026-11-20T11:11:06.239321+09:00",
+            "event_type": "stage_started",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 2,
+            "timestamp": "2026-11-20T11:11:06.239321+09:00",
+            "event_type": "stage_finished",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 3,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "stage_started",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 4,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "decision",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "목록과 장소를 찾고, 자원번호로 상세와 경로를 이어서 조회합니다.",
+            "evidence": {
+              "order": [
+                "resolve_place",
+                "find_rental_items",
+                "get_rental_details",
+                "get_public_holidays",
+                "get_drive_estimate"
+              ]
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 5,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "stage_finished",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 6,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "stage_started",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 7,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "resolve_place",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {}
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 8,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "resolve_place",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "count": 1
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 9,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "item_type": "manual_wheelchair",
+              "district_codes": [
+                "서초구"
+              ],
+              "query_date": "2026-11-23"
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 10,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "candidate_ids": [
+                "demo-wheelchair-650-1",
+                "demo-wheelchair-650-2"
+              ],
+              "warnings": []
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 11,
+            "timestamp": "2026-11-20T11:11:06.266377+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "provider_resource_ids": [
+                "demo-wheelchair-650-1",
+                "demo-wheelchair-650-2"
+              ]
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 12,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": 1,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "resources": [
+                {
+                  "provider_resource_id": "demo-wheelchair-650-1",
+                  "free": true,
+                  "active": true
+                },
+                {
+                  "provider_resource_id": "demo-wheelchair-650-2",
+                  "free": true,
+                  "active": true
+                }
+              ]
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 13,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "stage_finished",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 14,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "stage_started",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 15,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "year": 2026,
+              "month": 11
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 16,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "count": 0
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 17,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "departure_at": "2026-11-23T14:00:00+09:00"
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 18,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "duration_seconds": 1080,
+              "distance_m": 5800
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 19,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "tool_cache_hit",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "이전 조회 결과를 재사용했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 20,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "departure_at": "2026-11-23T14:00:00+09:00"
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 21,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "duration_seconds": 1080,
+              "distance_m": 5800
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 22,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "decision",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "무료·이동시간·대여 기간·수령 마감 조건을 비교했습니다.",
+            "evidence": {
+              "attempt": 0,
+              "proposals": 2,
+              "candidates": 2
+            }
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 23,
+            "timestamp": "2026-11-20T11:11:06.267377+09:00",
+            "event_type": "stage_finished",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 24,
+            "timestamp": "2026-11-20T11:11:06.268370+09:00",
+            "event_type": "stage_started",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "7da43465a2d04109a972e2ac037e884e",
+            "run_id": "51c8dceba09e4584b6397c3bc21b04b5",
+            "sequence": 25,
+            "timestamp": "2026-11-20T11:11:06.268370+09:00",
+            "event_type": "stage_finished",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          }
+        ],
+        "issues": [],
+        "missing_fields": [],
+        "replan_options": [],
+        "origin_options": []
+      }
+    },
+    "다른 날짜 재탐색": {
+      "expected_status": "proposed",
+      "actual_status": "proposed",
+      "elapsed_ms": 16,
+      "difference": "없음",
+      "verification": "첫날 5분 제약을 적용한 뒤 허용한 다음 날을 검토",
+      "request": {
+        "request_context": {
+          "item_type": "manual_wheelchair",
+          "origin_query": "양재역",
+          "pickup_windows": [
+            {
+              "start_at": "2026-11-23T14:00:00+09:00",
+              "end_at": "2026-11-23T14:05:00+09:00"
+            },
+            {
+              "start_at": "2026-11-24T14:00:00+09:00",
+              "end_at": "2026-11-24T16:00:00+09:00"
+            }
+          ],
+          "needed_by": "2026-11-27T14:00:00+09:00",
+          "borrow_days": 2,
+          "resident_district": "서초구",
+          "collector_role": "care_worker",
+          "max_drive_min": 25
+        }
+      },
+      "response": {
+        "session_id": "824a864fc90a4207a6619427c1a90cbb",
+        "run_id": "6587b496947f48329326af094fdff10c",
+        "status": "proposed",
+        "answer": "데모 데이터 · 방문 계획 2건을 찾았습니다. 기관 확인 항목을 확인해 주세요. 보조기기 선택과 사용은 전문가와 상담해 주세요.",
+        "conditions": {
+          "item_type": "manual_wheelchair",
+          "origin_query": "양재역",
+          "origin_place_id": null,
+          "pickup_windows": [
+            {
+              "start_at": "2026-11-23T14:00:00+09:00",
+              "end_at": "2026-11-23T14:05:00+09:00"
+            },
+            {
+              "start_at": "2026-11-24T14:00:00+09:00",
+              "end_at": "2026-11-24T16:00:00+09:00"
+            }
+          ],
+          "needed_by": "2026-11-27T14:00:00+09:00",
+          "borrow_days": 2,
+          "needed_until": null,
+          "resident_district": "서초구",
+          "collector_role": "care_worker",
+          "eligibility_context": null,
+          "return_window": null,
+          "max_drive_min": 25,
+          "allowed_districts": null
+        },
+        "data_mode": "demo",
+        "candidates": [
+          {
+            "candidate_id": "demo-wheelchair-650-1",
+            "item_type": "manual_wheelchair",
+            "agency_name": "서초구 데모 대여처 1",
+            "address": "서초구 예시 주소 1",
+            "match_status": "needs_confirmation",
+            "reasons": [
+              "자동차 18분 예상",
+              "수령 준비 10분 가정"
+            ],
+            "confirmation_items": [
+              "현재 재고",
+              "대리 수령 가능 여부"
+            ],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.283408+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          },
+          {
+            "candidate_id": "demo-wheelchair-650-2",
+            "item_type": "manual_wheelchair",
+            "agency_name": "서초구 데모 대여처 2",
+            "address": "서초구 예시 주소 2",
+            "match_status": "needs_confirmation",
+            "reasons": [
+              "자동차 18분 예상",
+              "수령 준비 10분 가정"
+            ],
+            "confirmation_items": [
+              "현재 재고",
+              "대리 수령 가능 여부"
+            ],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.283408+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          }
+        ],
+        "visit_proposals": [
+          {
+            "proposal_id": "9e2709af7a7040a3aba890b8c4b224b8",
+            "candidate_id": "demo-wheelchair-650-1",
+            "pickup_date": "2026-11-24",
+            "depart_at": "2026-11-24T14:00:00+09:00",
+            "arrive_at": "2026-11-24T14:18:00+09:00",
+            "pickup_end_at": "2026-11-24T14:28:00+09:00",
+            "drive_minutes": 18,
+            "booking_deadline_at": null,
+            "estimated_return_date": null
+          },
+          {
+            "proposal_id": "38f07f5fa84c4d3791d132c2437dbc22",
+            "candidate_id": "demo-wheelchair-650-2",
+            "pickup_date": "2026-11-24",
+            "depart_at": "2026-11-24T14:00:00+09:00",
+            "arrive_at": "2026-11-24T14:18:00+09:00",
+            "pickup_end_at": "2026-11-24T14:28:00+09:00",
+            "drive_minutes": 18,
+            "booking_deadline_at": null,
+            "estimated_return_date": null
+          }
+        ],
+        "trace": [
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 1,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "stage_started",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 2,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "stage_finished",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 3,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "stage_started",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 4,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "decision",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "목록과 장소를 찾고, 자원번호로 상세와 경로를 이어서 조회합니다.",
+            "evidence": {
+              "order": [
+                "resolve_place",
+                "find_rental_items",
+                "get_rental_details",
+                "get_public_holidays",
+                "get_drive_estimate"
+              ]
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 5,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "stage_finished",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 6,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "stage_started",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 7,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "resolve_place",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {}
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 8,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "resolve_place",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "count": 1
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 9,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "item_type": "manual_wheelchair",
+              "district_codes": [
+                "서초구"
+              ],
+              "query_date": "2026-11-23"
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 10,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "candidate_ids": [
+                "demo-wheelchair-650-1",
+                "demo-wheelchair-650-2"
+              ],
+              "warnings": []
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 11,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "provider_resource_ids": [
+                "demo-wheelchair-650-1",
+                "demo-wheelchair-650-2"
+              ]
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 12,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "resources": [
+                {
+                  "provider_resource_id": "demo-wheelchair-650-1",
+                  "free": true,
+                  "active": true
+                },
+                {
+                  "provider_resource_id": "demo-wheelchair-650-2",
+                  "free": true,
+                  "active": true
+                }
+              ]
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 13,
+            "timestamp": "2026-11-20T11:11:06.282416+09:00",
+            "event_type": "stage_finished",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 14,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "stage_started",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 15,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "decision",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "무료·이동시간·대여 기간·수령 마감 조건을 비교했습니다.",
+            "evidence": {
+              "attempt": 0,
+              "proposals": 0,
+              "candidates": 2
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 16,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "stage_finished",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 17,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "replan",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "허용한 다음 날짜를 검토합니다.",
+            "evidence": {
+              "attempt": 1
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 18,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "stage_started",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 19,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_cache_hit",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "이전 조회 결과를 재사용했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 20,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_cache_hit",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "이전 조회 결과를 재사용했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 21,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "stage_finished",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 22,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "stage_started",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 23,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "year": 2026,
+              "month": 11
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 24,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "count": 0
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 25,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "departure_at": "2026-11-24T14:00:00+09:00"
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 26,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "duration_seconds": 1080,
+              "distance_m": 5800
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 27,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_cache_hit",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "이전 조회 결과를 재사용했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 28,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "departure_at": "2026-11-24T14:00:00+09:00"
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 29,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "duration_seconds": 1080,
+              "distance_m": 5800
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 30,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "decision",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "무료·이동시간·대여 기간·수령 마감 조건을 비교했습니다.",
+            "evidence": {
+              "attempt": 1,
+              "proposals": 2,
+              "candidates": 2
+            }
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 31,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "stage_finished",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 32,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "stage_started",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "824a864fc90a4207a6619427c1a90cbb",
+            "run_id": "6587b496947f48329326af094fdff10c",
+            "sequence": 33,
+            "timestamp": "2026-11-20T11:11:06.283408+09:00",
+            "event_type": "stage_finished",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          }
+        ],
+        "issues": [],
+        "missing_fields": [],
+        "replan_options": [],
+        "origin_options": []
+      }
+    },
+    "재탐색 상한": {
+      "expected_status": "no_candidates",
+      "actual_status": "no_candidates",
+      "elapsed_ms": 14,
+      "difference": "없음",
+      "verification": "다음 날짜와 관악구로 각 1회, 최대 2회 재탐색",
+      "request": {
+        "request_context": {
+          "item_type": "manual_wheelchair",
+          "origin_query": "양재역",
+          "pickup_windows": [
+            {
+              "start_at": "2026-11-23T14:00:00+09:00",
+              "end_at": "2026-11-23T14:05:00+09:00"
+            },
+            {
+              "start_at": "2026-11-24T14:00:00+09:00",
+              "end_at": "2026-11-24T14:05:00+09:00"
+            }
+          ],
+          "needed_by": "2026-11-27T14:00:00+09:00",
+          "borrow_days": 2,
+          "resident_district": "서초구",
+          "collector_role": "care_worker",
+          "max_drive_min": 25,
+          "allowed_districts": [
+            "관악구"
+          ]
+        }
+      },
+      "response": {
+        "session_id": "c636adb5f1794110ac02741c12f62da2",
+        "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+        "status": "no_candidates",
+        "answer": "데모 데이터 · 요청하신 조건에 맞는 방문 시각을 제안할 수 없습니다. 조회 결과와 제외 이유를 확인해 주세요. 보조기기 선택과 사용은 전문가와 상담해 주세요.",
+        "conditions": {
+          "item_type": "manual_wheelchair",
+          "origin_query": "양재역",
+          "origin_place_id": null,
+          "pickup_windows": [
+            {
+              "start_at": "2026-11-23T14:00:00+09:00",
+              "end_at": "2026-11-23T14:05:00+09:00"
+            },
+            {
+              "start_at": "2026-11-24T14:00:00+09:00",
+              "end_at": "2026-11-24T14:05:00+09:00"
+            }
+          ],
+          "needed_by": "2026-11-27T14:00:00+09:00",
+          "borrow_days": 2,
+          "needed_until": null,
+          "resident_district": "서초구",
+          "collector_role": "care_worker",
+          "eligibility_context": null,
+          "return_window": null,
+          "max_drive_min": 25,
+          "allowed_districts": [
+            "관악구"
+          ]
+        },
+        "data_mode": "demo",
+        "candidates": [
+          {
+            "candidate_id": "demo-wheelchair-650-1",
+            "item_type": "manual_wheelchair",
+            "agency_name": "서초구 데모 대여처 1",
+            "address": "서초구 예시 주소 1",
+            "match_status": "excluded",
+            "reasons": [
+              "요청한 수령 시간 안에 방문할 수 없습니다."
+            ],
+            "confirmation_items": [],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.299933+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          },
+          {
+            "candidate_id": "demo-wheelchair-650-2",
+            "item_type": "manual_wheelchair",
+            "agency_name": "서초구 데모 대여처 2",
+            "address": "서초구 예시 주소 2",
+            "match_status": "excluded",
+            "reasons": [
+              "요청한 수령 시간 안에 방문할 수 없습니다."
+            ],
+            "confirmation_items": [],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.299933+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          },
+          {
+            "candidate_id": "demo-wheelchair-620-1",
+            "item_type": "manual_wheelchair",
+            "agency_name": "관악구 데모 대여처 1",
+            "address": "관악구 예시 주소 1",
+            "match_status": "excluded",
+            "reasons": [
+              "관악구 거주 요건을 충족하지 않습니다."
+            ],
+            "confirmation_items": [],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.300438+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          },
+          {
+            "candidate_id": "demo-wheelchair-620-2",
+            "item_type": "manual_wheelchair",
+            "agency_name": "관악구 데모 대여처 2",
+            "address": "관악구 예시 주소 2",
+            "match_status": "excluded",
+            "reasons": [
+              "관악구 거주 요건을 충족하지 않습니다."
+            ],
+            "confirmation_items": [],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.300438+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          }
+        ],
+        "visit_proposals": [],
+        "trace": [
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 1,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "stage_started",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 2,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "stage_finished",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 3,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "stage_started",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 4,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "decision",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "목록과 장소를 찾고, 자원번호로 상세와 경로를 이어서 조회합니다.",
+            "evidence": {
+              "order": [
+                "resolve_place",
+                "find_rental_items",
+                "get_rental_details",
+                "get_public_holidays",
+                "get_drive_estimate"
+              ]
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 5,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "stage_finished",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 6,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "stage_started",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 7,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "resolve_place",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {}
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 8,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "resolve_place",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "count": 1
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 9,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "item_type": "manual_wheelchair",
+              "district_codes": [
+                "서초구"
+              ],
+              "query_date": "2026-11-23"
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 10,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "candidate_ids": [
+                "demo-wheelchair-650-1",
+                "demo-wheelchair-650-2"
+              ],
+              "warnings": []
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 11,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "provider_resource_ids": [
+                "demo-wheelchair-650-1",
+                "demo-wheelchair-650-2"
+              ]
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 12,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "resources": [
+                {
+                  "provider_resource_id": "demo-wheelchair-650-1",
+                  "free": true,
+                  "active": true
+                },
+                {
+                  "provider_resource_id": "demo-wheelchair-650-2",
+                  "free": true,
+                  "active": true
+                }
+              ]
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 13,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "stage_finished",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 14,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "stage_started",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 15,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "decision",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "무료·이동시간·대여 기간·수령 마감 조건을 비교했습니다.",
+            "evidence": {
+              "attempt": 0,
+              "proposals": 0,
+              "candidates": 2
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 16,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "stage_finished",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 17,
+            "timestamp": "2026-11-20T11:11:06.298933+09:00",
+            "event_type": "replan",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "허용한 다음 날짜를 검토합니다.",
+            "evidence": {
+              "attempt": 1
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 18,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "stage_started",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 19,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "tool_cache_hit",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "이전 조회 결과를 재사용했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 20,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "tool_cache_hit",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "이전 조회 결과를 재사용했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 21,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "stage_finished",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 22,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "stage_started",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 23,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "decision",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "무료·이동시간·대여 기간·수령 마감 조건을 비교했습니다.",
+            "evidence": {
+              "attempt": 1,
+              "proposals": 0,
+              "candidates": 2
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 24,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "stage_finished",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 25,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "replan",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "허용한 관악구로 검색을 확대합니다.",
+            "evidence": {
+              "attempt": 2
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 26,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "stage_started",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 27,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "item_type": "manual_wheelchair",
+              "district_codes": [
+                "관악구"
+              ],
+              "query_date": "2026-11-23"
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 28,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "candidate_ids": [
+                "demo-wheelchair-620-1",
+                "demo-wheelchair-620-2"
+              ],
+              "warnings": []
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 29,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "provider_resource_ids": [
+                "demo-wheelchair-620-1",
+                "demo-wheelchair-620-2"
+              ]
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 30,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "resources": [
+                {
+                  "provider_resource_id": "demo-wheelchair-620-1",
+                  "free": true,
+                  "active": true
+                },
+                {
+                  "provider_resource_id": "demo-wheelchair-620-2",
+                  "free": true,
+                  "active": true
+                }
+              ]
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 31,
+            "timestamp": "2026-11-20T11:11:06.299933+09:00",
+            "event_type": "stage_finished",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 32,
+            "timestamp": "2026-11-20T11:11:06.300438+09:00",
+            "event_type": "stage_started",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 33,
+            "timestamp": "2026-11-20T11:11:06.300438+09:00",
+            "event_type": "decision",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "무료·이동시간·대여 기간·수령 마감 조건을 비교했습니다.",
+            "evidence": {
+              "attempt": 2,
+              "proposals": 0,
+              "candidates": 4
+            }
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 34,
+            "timestamp": "2026-11-20T11:11:06.300438+09:00",
+            "event_type": "stage_finished",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 35,
+            "timestamp": "2026-11-20T11:11:06.300438+09:00",
+            "event_type": "stage_started",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c636adb5f1794110ac02741c12f62da2",
+            "run_id": "a7e4c7a9683441fd8f68460f698e9eab",
+            "sequence": 36,
+            "timestamp": "2026-11-20T11:11:06.300438+09:00",
+            "event_type": "stage_finished",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          }
+        ],
+        "issues": [],
+        "missing_fields": [],
+        "replan_options": [],
+        "origin_options": []
+      }
+    },
+    "도구 불필요": {
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "elapsed_ms": 12,
+      "difference": "없음",
+      "verification": "Tool 호출 0회",
+      "request": {
+        "message": "안녕"
+      },
+      "response": {
+        "session_id": "c84a262a207a4f6587b27daf6925c9b6",
+        "run_id": "ae8cc343ca2b4fa6a11ff37749271465",
+        "status": "answered",
+        "answer": "안녕하세요. 수동 휠체어 또는 전동드릴의 대여 방문 계획을 만들어 드립니다.",
+        "conditions": {
+          "item_type": null,
+          "origin_query": null,
+          "origin_place_id": null,
+          "pickup_windows": null,
+          "needed_by": null,
+          "borrow_days": null,
+          "needed_until": null,
+          "resident_district": null,
+          "collector_role": null,
+          "eligibility_context": null,
+          "return_window": null,
+          "max_drive_min": null,
+          "allowed_districts": null
+        },
+        "data_mode": "demo",
+        "candidates": [],
+        "visit_proposals": [],
+        "trace": [
+          {
+            "session_id": "c84a262a207a4f6587b27daf6925c9b6",
+            "run_id": "ae8cc343ca2b4fa6a11ff37749271465",
+            "sequence": 1,
+            "timestamp": "2026-11-20T11:11:06.311974+09:00",
+            "event_type": "stage_started",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c84a262a207a4f6587b27daf6925c9b6",
+            "run_id": "ae8cc343ca2b4fa6a11ff37749271465",
+            "sequence": 2,
+            "timestamp": "2026-11-20T11:11:06.311974+09:00",
+            "event_type": "stage_finished",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c84a262a207a4f6587b27daf6925c9b6",
+            "run_id": "ae8cc343ca2b4fa6a11ff37749271465",
+            "sequence": 3,
+            "timestamp": "2026-11-20T11:11:06.311974+09:00",
+            "event_type": "stage_started",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "c84a262a207a4f6587b27daf6925c9b6",
+            "run_id": "ae8cc343ca2b4fa6a11ff37749271465",
+            "sequence": 4,
+            "timestamp": "2026-11-20T11:11:06.311974+09:00",
+            "event_type": "stage_finished",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          }
+        ],
+        "issues": [],
+        "missing_fields": [],
+        "replan_options": [],
+        "origin_options": []
+      }
+    },
+    "도구 하나 실패": {
+      "expected_status": "partial_failure",
+      "actual_status": "partial_failure",
+      "elapsed_ms": 20,
+      "difference": "없음",
+      "verification": "휴일 조회가 실패해도 경로 계산을 계속하고 방문안을 반환",
+      "request": {
+        "request_context": {
+          "item_type": "manual_wheelchair",
+          "origin_query": "양재역",
+          "pickup_windows": [
+            {
+              "start_at": "2026-11-23T14:00:00+09:00",
+              "end_at": "2026-11-23T16:00:00+09:00"
+            }
+          ],
+          "needed_by": "2026-11-27T14:00:00+09:00",
+          "borrow_days": 2,
+          "resident_district": "서초구",
+          "collector_role": "care_worker",
+          "max_drive_min": 25
+        }
+      },
+      "response": {
+        "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+        "run_id": "38d15343b16842a3a28fe454faa89a11",
+        "status": "partial_failure",
+        "answer": "데모 데이터 · 방문 계획 2건을 찾았습니다. 기관 확인 항목을 확인해 주세요. 보조기기 선택과 사용은 전문가와 상담해 주세요.",
+        "conditions": {
+          "item_type": "manual_wheelchair",
+          "origin_query": "양재역",
+          "origin_place_id": null,
+          "pickup_windows": [
+            {
+              "start_at": "2026-11-23T14:00:00+09:00",
+              "end_at": "2026-11-23T16:00:00+09:00"
+            }
+          ],
+          "needed_by": "2026-11-27T14:00:00+09:00",
+          "borrow_days": 2,
+          "needed_until": null,
+          "resident_district": "서초구",
+          "collector_role": "care_worker",
+          "eligibility_context": null,
+          "return_window": null,
+          "max_drive_min": 25,
+          "allowed_districts": null
+        },
+        "data_mode": "demo",
+        "candidates": [
+          {
+            "candidate_id": "demo-wheelchair-650-1",
+            "item_type": "manual_wheelchair",
+            "agency_name": "서초구 데모 대여처 1",
+            "address": "서초구 예시 주소 1",
+            "match_status": "needs_confirmation",
+            "reasons": [
+              "자동차 18분 예상",
+              "수령 준비 10분 가정"
+            ],
+            "confirmation_items": [
+              "현재 재고",
+              "대리 수령 가능 여부",
+              "수령일 공휴일 및 기관 운영시간"
+            ],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.494038+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          },
+          {
+            "candidate_id": "demo-wheelchair-650-2",
+            "item_type": "manual_wheelchair",
+            "agency_name": "서초구 데모 대여처 2",
+            "address": "서초구 예시 주소 2",
+            "match_status": "needs_confirmation",
+            "reasons": [
+              "자동차 18분 예상",
+              "수령 준비 10분 가정"
+            ],
+            "confirmation_items": [
+              "현재 재고",
+              "대리 수령 가능 여부",
+              "수령일 공휴일 및 기관 운영시간"
+            ],
+            "source_as_of": null,
+            "queried_at": "2026-11-20T11:11:06.494038+09:00",
+            "source_url": "https://example.com/",
+            "public_status_url": null,
+            "booking_url": null,
+            "phone": null,
+            "rental_data_mode": "demo",
+            "map_url": null,
+            "directions_url": null
+          }
+        ],
+        "visit_proposals": [
+          {
+            "proposal_id": "cd0c7f17eeed4db8b4edfa1ac20c4f76",
+            "candidate_id": "demo-wheelchair-650-1",
+            "pickup_date": "2026-11-23",
+            "depart_at": "2026-11-23T14:00:00+09:00",
+            "arrive_at": "2026-11-23T14:18:00+09:00",
+            "pickup_end_at": "2026-11-23T14:28:00+09:00",
+            "drive_minutes": 18,
+            "booking_deadline_at": null,
+            "estimated_return_date": null
+          },
+          {
+            "proposal_id": "b26dcce543614ffab74f4819ef602d9a",
+            "candidate_id": "demo-wheelchair-650-2",
+            "pickup_date": "2026-11-23",
+            "depart_at": "2026-11-23T14:00:00+09:00",
+            "arrive_at": "2026-11-23T14:18:00+09:00",
+            "pickup_end_at": "2026-11-23T14:28:00+09:00",
+            "drive_minutes": 18,
+            "booking_deadline_at": null,
+            "estimated_return_date": null
+          }
+        ],
+        "trace": [
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 1,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "stage_started",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 2,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "stage_finished",
+            "stage": "analysis",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 3,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "stage_started",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 4,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "decision",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "목록과 장소를 찾고, 자원번호로 상세와 경로를 이어서 조회합니다.",
+            "evidence": {
+              "order": [
+                "resolve_place",
+                "find_rental_items",
+                "get_rental_details",
+                "get_public_holidays",
+                "get_drive_estimate"
+              ]
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 5,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "stage_finished",
+            "stage": "planning",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 6,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "stage_started",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 7,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "resolve_place",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {}
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 8,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "resolve_place",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "count": 1
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 9,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "item_type": "manual_wheelchair",
+              "district_codes": [
+                "서초구"
+              ],
+              "query_date": "2026-11-23"
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 10,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "find_rental_items",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "candidate_ids": [
+                "demo-wheelchair-650-1",
+                "demo-wheelchair-650-2"
+              ],
+              "warnings": []
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 11,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "provider_resource_ids": [
+                "demo-wheelchair-650-1",
+                "demo-wheelchair-650-2"
+              ]
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 12,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_rental_details",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "resources": [
+                {
+                  "provider_resource_id": "demo-wheelchair-650-1",
+                  "free": true,
+                  "active": true
+                },
+                {
+                  "provider_resource_id": "demo-wheelchair-650-2",
+                  "free": true,
+                  "active": true
+                }
+              ]
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 13,
+            "timestamp": "2026-11-20T11:11:06.493030+09:00",
+            "event_type": "stage_finished",
+            "stage": "execution",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 14,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "stage_started",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 15,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "year": 2026,
+              "month": 11
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 16,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": 0,
+            "status": "error",
+            "message": "테스트: 공휴일 조회 시간 초과",
+            "evidence": {
+              "code": "TIMEOUT"
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 17,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "departure_at": "2026-11-23T14:00:00+09:00"
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 18,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "duration_seconds": 1080,
+              "distance_m": 5800
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 19,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "tool_cache_hit",
+            "stage": "execution",
+            "tool_name": "get_public_holidays",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "이전 조회 결과를 재사용했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 20,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "tool_requested",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": null,
+            "status": "ok",
+            "message": "도구를 호출했습니다.",
+            "evidence": {
+              "departure_at": "2026-11-23T14:00:00+09:00"
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 21,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "tool_completed",
+            "stage": "execution",
+            "tool_name": "get_drive_estimate",
+            "duration_ms": 0,
+            "status": "ok",
+            "message": "조회 결과를 받았습니다.",
+            "evidence": {
+              "source": "데모 데이터",
+              "duration_seconds": 1080,
+              "distance_m": 5800
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 22,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "decision",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "무료·이동시간·대여 기간·수령 마감 조건을 비교했습니다.",
+            "evidence": {
+              "attempt": 0,
+              "proposals": 2,
+              "candidates": 2
+            }
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 23,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "stage_finished",
+            "stage": "judgment",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 24,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "stage_started",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 시작했습니다.",
+            "evidence": null
+          },
+          {
+            "session_id": "20cd70ddb6784c02a0d7cea2aeb8d785",
+            "run_id": "38d15343b16842a3a28fe454faa89a11",
+            "sequence": 25,
+            "timestamp": "2026-11-20T11:11:06.494038+09:00",
+            "event_type": "stage_finished",
+            "stage": "response",
+            "tool_name": null,
+            "duration_ms": null,
+            "status": "ok",
+            "message": "단계를 마쳤습니다.",
+            "evidence": null
+          }
+        ],
+        "issues": [
+          {
+            "code": "TIMEOUT",
+            "message": "테스트: 공휴일 조회 시간 초과",
+            "candidate_id": null
+          }
+        ],
+        "missing_fields": [],
+        "replan_options": [],
+        "origin_options": []
+      }
+    }
+  },
+  "checks": {
+    "방문안과 안전 안내": {
+      "계획수": 2,
+      "이동시간_대조": "일치",
+      "수령 준비": "10분 가정",
+      "안내": "데모 데이터 · 방문 계획 2건을 찾았습니다. 기관 확인 항목을 확인해 주세요. 보조기기 선택과 사용은 전문가와 상담해 주세요."
+    },
+    "누락 및 대화 맥락": {
+      "누락 항목": [
+        "origin_query",
+        "pickup_windows",
+        "needed_by",
+        "borrow_days",
+        "resident_district",
+        "collector_role"
+      ],
+      "변경 필드": "max_drive_min",
+      "다른 조건": "유지"
+    },
+    "저장과 겹침": {
+      "저장": 201,
+      "겹침 경고": 1,
+      "조회·수정·삭제": "확인"
+    },
+    "이벤트와 로그": {
+      "세션 분리": "확인",
+      "발행 및 저장 이벤트 일치": 33,
+      "갱신 API": "없음"
+    },
+    "LangGraph 노드": [
+      "__start__",
+      "analysis",
+      "planning",
+      "execution",
+      "judgment",
+      "response",
+      "__end__"
+    ],
+    "로깅 비활성화·저장 오류": "별도의 격리 DB 두 곳에서 방문안 생성 정상",
+    "인증정보 검사": {
+      "추적 파일 수": 31,
+      "발견": 0
+    },
+    "GMS 실제 호출": {
+      "model": "claude-haiku-5-5",
+      "base_url": "https://gms.ssafy.io/gmsapi/api.anthropic.com/v1/",
+      "헤더": "x-api-key",
+      "판단": "plan",
+      "추출조건": {
+        "item_type": "manual_wheelchair",
+        "resident_district": "서초구",
+        "allowed_districts": [
+          "서초구"
+        ]
+      },
+      "선택한 도구": [
+        "resolve_place",
+        "find_rental_items"
+      ],
+      "두 호출 시간_ms": 2235
+    },
+    "카카오 장소 검색": {
+      "양재역 결과 수": 5,
+      "결과 없음 응답": {
+        "ok": true,
+        "data": [],
+        "meta": {
+          "source": "카카오맵",
+          "queried_at": "2026-11-20T11:11:09.996415+09:00"
+        }
+      }
+    },
+    "GMS API 실행 및 로그": {
+      "HTTP": 200,
+      "결과": "needs_input",
+      "소요_ms": 1429,
+      "판단 이벤트": [
+        {
+          "session_id": "3486c22ed1254ce699dde15602b5276d",
+          "run_id": "d66e3b6c803447de9769429070d5087c",
+          "sequence": 2,
+          "timestamp": "2026-11-20T11:12:37.756143+09:00",
+          "event_type": "decision",
+          "stage": "analysis",
+          "tool_name": null,
+          "duration_ms": null,
+          "status": "ok",
+          "message": "GMS가 사용자 요청의 의도와 변경 조건을 분류했습니다.",
+          "evidence": {
+            "intent": "plan",
+            "changed_fields": [
+              "allowed_districts",
+              "item_type",
+              "resident_district"
+            ]
+          }
+        }
+      ],
+      "저장 로그와 응답 이벤트": "일치"
+    },
+    "내 일정 브라우저": {
+      "date": "2026-11-23",
+      "registered": "중복 1건",
+      "shifted": true,
+      "changed": "16:02–16:30",
+      "removed": true,
+      "layouts": [
+        {
+          "width": 390,
+          "inner": 390,
+          "document": 390
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768
+        }
+      ],
+      "planEdits": true,
+      "errors": [],
+      "initial": "2026-11-23T15:00:00+09:00",
+      "initialEnd": "2026-11-23T15:28:00+09:00"
+    },
+    "실데이터 브라우저": {
+      "preview": 4,
+      "expanded": 20,
+      "map": [
+        "카카오맵 ↗",
+        "자동차 길찾기 ↗"
+      ],
+      "errors": []
+    },
+    "대기와 키 누락 브라우저": {
+      "loading": true,
+      "settingHint": true,
+      "trace": true
+    },
+    "내 일정 API": {
+      "결과": "테스트 13개 통과",
+      "로컬": "저장 식별자 검증, 조회 구간·중복 등록, 겹침 회피·시간 부족 제외, 수정·삭제 연동, 조회 실패 후 계획 제안",
+      "Google": "모의 HTTP에서 조회 페이징, 개인 일정명 가림, 동일 이벤트 재등록 시 갱신 검증"
+    }
+  },
+  "limitations": [
+    {
+      "항목": "Google Calendar 실제 계정의 목록 조회 및 등록",
+      "code": "NOT_TESTED_WITH_LIVE_ACCOUNT"
+    }
+  ]
+}

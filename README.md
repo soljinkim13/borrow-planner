@@ -2,6 +2,21 @@
 
 가족 보호자와 생활지원사, 주민이 서초구 공공 대여처에서 수동 휠체어나 전동드릴을 빌릴 때 출발·도착·수령 시각이 담긴 방문안을 만드는 서비스다. 기관에 확인한 재고·예약 결과와 반납일을 기록하고, 저장한 방문을 내 일정에 추가할 수 있다.
 
+## 제출 산출물
+
+[개인 GitLab 제출 ZIP](https://lab.ssafy.com/soljinkim13/aicorepjt03/-/raw/master/AI%20%EC%BD%94%EC%96%B4%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B83_%EB%B9%8C%EB%A0%A4%EA%B0%80%EC%9A%94_%EA%B4%91%EC%A3%BC_4%EB%B0%98_%EA%B9%80%EC%A7%84%EC%86%94.zip)
+
+| 항목 | 확인 위치 |
+| --- | --- |
+| 요구사항 정의서 | [서비스 범위, 필수·심화 요구사항, 기획 검증](docs/submission/requirements.md) |
+| Agent 설계 문서 | [LangGraph 실행 단계, 재탐색, 대화 맥락과 로깅](docs/submission/agent.md) |
+| Tool 정의서 | [입출력, 실패 처리, 외부 API와 이용 조건](docs/submission/tools.md) |
+| API 명세서 | [경로와 예시](docs/submission/api.md) · [OpenAPI JSON](docs/submission/openapi.json) |
+| 검증 결과 | [대표 시나리오와 캡처](docs/submission/verification.md) · [전체 실행 로그와 검증기록](docs/submission/verification-evidence.json) |
+| 셀프·상호 체크리스트 | 제출 ZIP 루트의 `셀프체크리스트.xlsx`, `상호체크리스트.xlsx` |
+| 구현 소스코드 | [백엔드](app/) · [프론트엔드](frontend/) · [테스트](tests/) |
+| README.md | 프로젝트 개요, 사용 흐름, 실행과 API 설정 |
+
 ## 사용 흐름
 
 조건 입력, 후보 비교, 카카오맵 화면은 서초구 공개자료와 카카오 API로 검증했다. 내 일정 화면은 같은 흐름을 데모 대여처로 재현했다. 공유누리 후보의 데이터 출처는 비교 화면에서 확인할 수 있다.
@@ -59,7 +74,6 @@ Python 3.10 이상을 사용한다. 저장소 루트에서 실행한다.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -88,6 +102,8 @@ LangGraph는 분석 → 계획 → 실행 → 판단 → 응답 순서로 조건
 ## 데이터와 환경변수
 
 실연동은 `.env`에 승인된 키와 `BILLYEOGAYO_MODE=live`를 설정한다. 이 경우에도 `ESHARE_ENABLED=false`이면 공유누리 목록·상세는 데모 응답을 사용한다. 실제 예약·재고는 기관에서 확인한다.
+
+실연동을 사용할 때만 프로젝트 루트에 `.env`를 만들고, 아래 발급 경로에서 받은 값을 서버에 설정한다. [외부 API 발급 조건과 이용 한도](docs/submission/tools.md)
 
 | 환경변수 | 용도 |
 | --- | --- |
