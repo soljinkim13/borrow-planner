@@ -15,13 +15,15 @@ class Interpretation(BaseModel):
 
 class Interpreter:
     def __init__(self):
+        api_key = os.getenv("GMS_API_KEY", "").strip() or os.getenv("GMS_KEY", "").strip() or key("GMS_API_KEY")
         self.client = OpenAI(
-            api_key=key("GMS_KEY"),
-            base_url=os.getenv("GMS_BASE_URL") or "https://gms.ssafy.io/gmsapi/api.openai.com/v1/",
+            api_key=api_key,
+            base_url="https://gms.ssafy.io/gmsapi/api.anthropic.com/v1",
+            default_headers={"x-api-key": api_key},
             timeout=9,
             max_retries=0,
         )
-        self.model = os.getenv("LLM_MODEL") or "gpt-5.4-nano"
+        self.model = "claude-haiku-5-5"
 
     def interpret(self, message: str, context: Context) -> Interpretation:
         definition = {
