@@ -1,16 +1,18 @@
 import os
+import sqlite3
 import unittest
 from contextlib import ExitStack
 from datetime import datetime, time, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.parse import unquote
 
 from fastapi.testclient import TestClient
 
+from app.calendar import CalendarRange, GoogleCalendar
 from app.main import create_app
-from app.schemas import KST, now
+from app.schemas import KST, Plan, now
 from app.tools import Providers, kakao_links
 
 
@@ -201,6 +203,85 @@ class ApiTest(unittest.TestCase):
         self.assertTrue(self.api.patch(path, json={"plan_status": "confirmed"}).is_success)
         self.assertTrue(self.api.patch(path, json={"plan_status": "picked_up"}).is_success)
         self.assertTrue(self.api.patch(path, json={"plan_status": "returned"}).is_success)
+
+    def test_registered_visit_changes_the_next_proposal_and_tracks_plan_edits(self):
+        request = conditions()
+        start = future_weekday()
+        first = self.save(self.chat(request_context=request))["plan"]
+        plan_id = first["plan_id"]
+        registration = {"plan_id": plan_id}
+        range_query = window(start, 180)
+        self.assertEqual(self.api.get("/calendar").status_code, 200)
+        self.assertEqual(self.api.get("/api/calendar", params=range_query).json()["items"], [])
+        self.assertEqual(self.api.post("/api/calendar", json={"plan_id": "missing"}).status_code, 404)
+        self.assertEqual(self.api.post("/api/calendar", json={**registration, "title": "arbitrary"}).status_code, 422)
+        self.assertEqual(self.api.get("/api/calendar", params=window(start, 0)).status_code, 422)
+        for _ in range(2):
+            registered = self.api.post("/api/calendar", json=registration)
+            self.assertTrue(registered.is_success, registered.text)
+        self.assertEqual(self.api.get("/api/calendar", params=range_query).json()["items"], [registered.json()])
+
+        shifted = self.chat(request_context=request)
+        self.assertTrue(shifted["visit_proposals"])
+        self.assertTrue(all(proposal["calendar_adjusted"] for proposal in shifted["visit_proposals"]))
+        self.assertTrue(all(datetime.fromisoformat(proposal["depart_at"]) >= datetime.fromisoformat(first["pickup_end_at"])
+                            for proposal in shifted["visit_proposals"]))
+        self.assertTrue(any(event["tool_name"] == "list_calendar_events" and event["event_type"] == "tool_completed"
+                            for event in shifted["trace"]))
+        blocked = self.chat(request_context={**request, "pickup_windows": [{
+            "start_at": first["depart_at"], "end_at": first["pickup_end_at"],
+        }]})
+        self.assertEqual(blocked["status"], "no_candidates")
+        self.assertTrue(any("등록한 일정" in reason for candidate in blocked["candidates"] for reason in candidate["reasons"]))
+
+        with patch("app.calendar.LocalCalendar.list", side_effect=sqlite3.OperationalError("private detail")):
+            fallback = self.chat(request_context=request)
+            self.assertEqual(fallback["status"], "partial_failure")
+            self.assertTrue(fallback["visit_proposals"])
+            self.assertIn("내 일정과의 겹침", fallback["candidates"][0]["confirmation_items"])
+            self.assertNotIn("private detail", str(fallback))
+
+        path = f"/api/plans/{plan_id}"
+        arrival = datetime.fromisoformat(first["arrive_at"]) + timedelta(minutes=25)
+        edited = self.api.patch(path, json={"requested_pickup_at": arrival.isoformat()})
+        self.assertTrue(edited.is_success, edited.text)
+        self.assertEqual(self.api.get("/api/calendar", params=range_query).json()["items"][0]["start_at"],
+                         edited.json()["plan"]["depart_at"])
+        self.assertEqual(self.api.delete(path).status_code, 204)
+        self.assertEqual(self.api.get("/api/calendar", params=range_query).json()["items"], [])
+        self.assertFalse(self.chat(request_context=request)["visit_proposals"][0]["calendar_adjusted"])
+
+    def test_google_calendar_adapter_uses_the_same_contract(self):
+        plan = Plan.model_validate(self.save(self.chat(request_context=conditions()))["plan"])
+        day = plan.pickup_date
+        background = {"id": "all-day", "summary": "Private name", "start": {"date": day.isoformat()},
+                      "end": {"date": (day + timedelta(days=1)).isoformat()}}
+        period = CalendarRange(start_at=plan.depart_at, end_at=plan.pickup_end_at)
+        responses = [
+            Mock(status_code=200, ok=True, **{"json.return_value": {
+                "timeZone": "Asia/Seoul", "items": [dict(background, transparency="transparent")], "nextPageToken": "next",
+            }}),
+            Mock(status_code=200, ok=True, **{"json.return_value": {"timeZone": "Asia/Seoul", "items": [background]}}),
+            Mock(status_code=409, ok=False),
+            Mock(status_code=200, ok=True),
+        ]
+        with patch.dict(os.environ, {"GOOGLE_CALENDAR_ACCESS_TOKEN": "fake-token", "GOOGLE_CALENDAR_ID": "primary"}):
+            with patch("app.calendar.requests.request", side_effect=responses) as transport:
+                calendar = GoogleCalendar()
+                events = calendar.list(period)
+                saved = calendar.register(plan)
+
+        self.assertEqual([event.title for event in events], ["등록된 일정"])
+        self.assertTrue(events[0].start_at <= plan.depart_at < events[0].end_at)
+        self.assertEqual(saved.plan_id, plan.plan_id)
+        first, second, insert, update = transport.call_args_list
+        self.assertEqual(first.kwargs["headers"]["Authorization"], "Bearer fake-token")
+        self.assertEqual(second.kwargs["params"]["pageToken"], "next")
+        self.assertEqual(insert.args[0], "POST")
+        self.assertEqual(insert.kwargs["json"]["id"], saved.event_id)
+        self.assertEqual(update.args[0], "PATCH")
+        self.assertTrue(update.args[1].endswith("/" + saved.event_id))
+        self.assertEqual(update.kwargs["json"]["start"]["dateTime"], plan.depart_at.isoformat())
 
     def test_logging_disabled_and_invalid_dates(self):
         with patch.dict(os.environ, {"BILLYEOGAYO_LOGGING": "0"}):

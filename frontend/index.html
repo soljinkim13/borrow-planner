@@ -15,6 +15,7 @@
     <nav aria-label="주요 메뉴">
       <a href="/" data-route>대여 계획 만들기</a>
       <a href="/plans" data-route>내 계획</a>
+      <a href="/calendar" data-route>내 일정</a>
       <a href="/logs" data-route>실행 기록</a>
     </nav>
     <span id="connection" class="demo" role="status" hidden></span>
@@ -82,12 +83,14 @@
           </div>
         </section>
         <section class="pane" id="results" aria-label="방문안" aria-live="polite">
+          <div id="result-feedback"></div>
           <div class="empty"><img src="/assets/route.svg" alt=""><h2>조건을 입력하면 방문안을 비교해 드려요</h2><p>출발·도착·수령 시각을 함께 확인하세요.</p></div>
         </section>
       </div>
     </section>
     <section class="screen" id="plans"></section>
     <section class="screen" id="plan"></section>
+    <section class="screen" id="calendar"></section>
     <section class="screen" id="logs"></section>
     <section class="screen" id="log"></section>
   </main>

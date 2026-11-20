@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { clock, esc, errorView, loadError, logView, logsView, planView, plansView, progress, resultView } from "./views.js";
+import { calendarView, clock, esc, errorView, loadError, logView, logsView, notice, planView, plansView, progress, resultView } from "./views.js";
 
 const $ = (selector) => document.querySelector(selector);
 const plannerForm = $("#conditions");
@@ -9,7 +9,7 @@ const dialog = $("#delete-dialog");
 const firstResult = results.innerHTML;
 const state = {
   item: null, period: "days", chat: null, messages: [], selected: null, plan: null,
-  plans: [], filter: "all", routeVersion: 0, busy: false,
+  plans: [], filter: "all", showAll: false, routeVersion: 0, busy: false,
 };
 
 const koreaToday = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format();
@@ -19,6 +19,19 @@ const datePart = (value) => value?.slice(0, 10) || "";
 const timePart = (value) => value ? clock(value) : "";
 const pathId = (id) => encodeURIComponent(id);
 const collection = () => location.pathname.split("/").filter(Boolean);
+
+function calendarWeek() {
+  const requested = new URLSearchParams(location.search).get("week");
+  const chosen = requested && /^\d{4}-\d{2}-\d{2}$/.test(requested) && Number.isFinite(Date.parse(requested))
+    ? requested : koreaToday;
+  const monday = new Date(chosen + "T00:00:00Z");
+  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+  return Array.from({ length: 9 }, (_, index) => {
+    const date = new Date(monday);
+    date.setUTCDate(date.getUTCDate() + (index === 0 ? -7 : index - 1));
+    return date.toISOString().slice(0, 10);
+  });
+}
 
 function activateItem(kind) {
   state.item = kind;
@@ -118,18 +131,18 @@ function drawMessages() {
 }
 
 function drawResults() {
-  results.innerHTML = state.chat ? resultView(state.chat, state.selected) : firstResult;
+  results.innerHTML = state.chat ? resultView(state.chat, state.selected, state.showAll) : firstResult;
 }
 
 function feedback(place, markup) {
   const element = document.getElementById(place);
   if (element) element.innerHTML = markup;
-  else if (place === "result-feedback") results.insertAdjacentHTML("afterbegin", markup);
 }
 
 function recordChat(reply, message, updateConditions) {
   state.chat = reply;
   state.selected = null;
+  state.showAll = false;
   if (message) state.messages.push(["me", message]);
   state.messages.push(["ai", reply.answer]);
   if (updateConditions) fillConditions(reply.conditions);
@@ -172,7 +185,7 @@ async function sendChat(payload, label, updateConditions, clearInput = false) {
 
 function screen(name) {
   for (const element of document.querySelectorAll(".screen")) element.classList.toggle("on", element.id === name);
-  const nav = name === "planner" ? "/" : name.startsWith("plan") ? "/plans" : "/logs";
+  const nav = name === "planner" ? "/" : name.startsWith("plan") ? "/plans" : name === "calendar" ? "/calendar" : "/logs";
   for (const element of document.querySelectorAll("nav a[data-route]")) {
     const active = element.getAttribute("href") === nav;
     element.classList.toggle("on", active);
@@ -181,8 +194,8 @@ function screen(name) {
   }
 }
 
-async function route(path = location.pathname, next = undefined, push = true) {
-  if (push && path !== location.pathname) history.pushState({}, "", path);
+async function route(path = location.pathname + location.search, next = undefined, push = true) {
+  if (push && path !== location.pathname + location.search) history.pushState({}, "", path);
   const version = ++state.routeVersion;
   scrollTo(0, 0);
   const [group, id] = collection();
@@ -196,6 +209,16 @@ async function route(path = location.pathname, next = undefined, push = true) {
   if (!target) return;
   target.innerHTML = `<div class="page">${progress("불러오고 있어요")}</div>`;
   try {
+    if (name === "calendar") {
+      const [previous, ...days] = calendarWeek();
+      const end = days.pop();
+      const range = new URLSearchParams({ start_at: local(days[0], "00:00"), end_at: local(end, "00:00") });
+      const loaded = await api("/api/calendar?" + range);
+      if (version === state.routeVersion) {
+        target.innerHTML = calendarView(loaded.items, days, previous, end, koreaToday, loaded.source);
+      }
+      return;
+    }
     const loaded = next || await api("/api" + location.pathname);
     if (version !== state.routeVersion) return;
     if (name === "plans") {
@@ -287,7 +310,7 @@ document.addEventListener("click", async (event) => {
   const link = event.target.closest("a[data-route]");
   if (link && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) && event.button === 0) {
     event.preventDefault();
-    await route(link.pathname);
+    await route(link.pathname + link.search);
     return;
   }
   const button = event.target.closest("button");
@@ -302,6 +325,7 @@ document.addEventListener("click", async (event) => {
     state.chat = null;
     state.messages = [];
     state.selected = null;
+    state.showAll = false;
     plannerForm.reset();
     composer.reset();
     activateItem(null);
@@ -315,6 +339,10 @@ document.addEventListener("click", async (event) => {
     state.selected = data.candidate;
     drawResults();
     [...results.querySelectorAll("[data-candidate]")].find((node) => node.dataset.candidate === state.selected)?.focus();
+  } else if (data.action === "toggle-candidates") {
+    state.showAll = !state.showAll;
+    drawResults();
+    $("[data-action='toggle-candidates']")?.focus({ preventScroll: true });
   } else if (data.save) {
     const version = state.routeVersion;
     await busy(async () => {
@@ -355,6 +383,16 @@ document.addEventListener("click", async (event) => {
       recordChat(reply, "대안 다시 찾기", true);
       if (version === state.routeVersion) await route("/");
     }, "plan-feedback");
+  } else if (data.action === "register-calendar") {
+    const plan = state.plan;
+    const version = state.routeVersion;
+    await busy(async () => {
+      await api("/api/calendar", { method: "POST", body: { plan_id: plan.plan_id } });
+      if (version === state.routeVersion) {
+        feedback("calendar-feedback", notice("ok", "내 일정에 반영했습니다"));
+        $("#calendar-feedback")?.focus({ preventScroll: true });
+      }
+    }, "calendar-feedback");
   } else if (data.action === "delete-plan") {
     await remove("plan");
   } else if (data.action === "delete-log") {

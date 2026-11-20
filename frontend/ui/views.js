@@ -110,7 +110,7 @@ function traceTable(events) {
   </table></div>`;
 }
 
-export function resultView(result, selectedId) {
+export function resultView(result, selectedId, showAll) {
   const { status, candidates, visit_proposals: proposals, issues, missing_fields: missing, origin_options: origins } = result;
   const condition = result.conditions;
   const isDemo = result.data_mode === "demo";
@@ -137,37 +137,45 @@ export function resultView(result, selectedId) {
   }
   ordered.push(...active.filter((candidate) => !proposals.some((proposal) => proposal.candidate_id === candidate.candidate_id))
     .map((candidate) => ({ candidate, proposal: null })));
+  ordered.sort((a, b) => Number(!a.proposal) - Number(!b.proposal)
+    || Number(a.candidate.rental_data_mode === "demo") - Number(b.candidate.rental_data_mode === "demo"));
   const selected = ordered.find(({ candidate }) => candidate.candidate_id === selectedId) ?? ordered[0];
-  const table = ordered.length ? `<div class="wrap"><table class="cands"><thead><tr>${[
+  const preview = ordered.slice(0, 4);
+  if (selected && !preview.includes(selected)) preview[preview.length - 1] = selected;
+  const shown = showAll ? ordered : preview;
+  const table = ordered.length ? `<div class="wrap" id="candidate-list"><table class="cands"><thead><tr>${[
     "기관", "판단", "출발", "도착", "수령 종료", "편도", "방문안",
   ].map((name) => `<th scope="col">${name}</th>`).join("")}</tr></thead><tbody>
-  ${ordered.map(({ candidate, proposal }) => `<tr class="row ${candidate.candidate_id === selected?.candidate.candidate_id ? "sel" : ""}">
-    <td><button type="button" class="candidate-link" data-candidate="${esc(candidate.candidate_id)}">${esc(candidate.agency_name)}</button>
+  ${shown.map(({ candidate, proposal }) => `<tr class="row ${candidate.candidate_id === selected?.candidate.candidate_id ? "sel" : ""}">
+    <td><button type="button" class="candidate-link" data-candidate="${esc(candidate.candidate_id)}"
+    aria-pressed="${candidate.candidate_id === selected?.candidate.candidate_id}" aria-controls="candidate-detail">${esc(candidate.agency_name)}</button>
     <div class="small">${esc(candidate.address)}${candidate.rental_data_mode === "demo" ? " · 데모 대여처" : ""}</div></td><td>${pill(candidate.match_status)}</td>
-    <td class="num" data-l="출발">${clock(proposal?.depart_at)}</td>
+    <td class="num" data-l="출발">${clock(proposal?.depart_at)}${proposal?.calendar_adjusted ? '<small class="adjusted">일정 조정</small>' : ""}</td>
     <td class="num" data-l="도착">${clock(proposal?.arrive_at)}</td>
     <td class="num" data-l="수령 종료">${clock(proposal?.pickup_end_at)}</td>
     <td class="num" data-l="편도">${proposal ? esc(proposal.drive_minutes) + "분" : "—"}</td>
     <td>${proposal ? `<button type="button" class="btn sm" data-save="${esc(proposal.proposal_id)}" aria-label="${esc(candidate.agency_name)} 방문안 저장">저장</button>` : ""}</td>
   </tr>`).join("")}</tbody></table></div>` : "";
   const detail = selected ? candidateView(selected.candidate, selected.proposal, isDemo || selected.candidate.rental_data_mode === "demo") : "";
+  const expand = ordered.length > 4 ? `<button type="button" class="btn sm" data-action="toggle-candidates"
+    aria-controls="candidate-list" aria-expanded="${showAll}">${showAll ? "후보 접기" : `후보 ${ordered.length}곳 모두 보기`}</button>` : "";
   const excludedView = excluded.length ? `<details class="excl"><summary>제외한 후보 ${excluded.length}곳</summary>
     ${bullets(excluded.map((candidate) => `${candidate.agency_name} · ${candidate.reasons.join(" · ")}`))}</details>` : "";
   const replan = result.replan_options.map((option) => `<button type="button" class="btn" data-replan="${esc(option.message)}">${esc(option.label)}</button>`).join("");
   return `${heading}<div id="result-feedback">${messages}</div><div class="answer">${esc(result.answer)}</div>
     ${missing.length ? `<div class="chips missing-fields">${tags(missing.map(show))}</div>` : ""}
     ${placeSelection}
-    ${table}${excludedView}${detail}
+    ${table}${expand ? `<div class="candidate-expand">${expand}</div>` : ""}${detail}${excludedView}
     ${status === "no_candidates" || replan ? `<div class="acts"><button class="btn" type="button" data-action="focus-date">다른 날짜 입력</button>${replan}</div>` : ""}
     <details class="trace"><summary>실행 과정 · ${result.trace.length}개 이벤트</summary>${traceTable(result.trace)}
       <p class="trace-empty"><a href="/logs/${encodeURIComponent(result.session_id)}" data-route>세션 전체 기록 보기 →</a></p></details>`;
 }
 
 function candidateView(candidate, proposal, demo) {
-  return `<article class="card detail">
+  return `<article class="card detail" id="candidate-detail">
     <div class="d-head"><img class="thumb" src="${art(candidate.item_type)}" alt=""><div><h3>${esc(candidate.agency_name)}</h3>
       <div class="small">${esc(candidate.address)}${demo ? " · 데모 대여처" : ""}</div></div>${pill(candidate.match_status)}</div>
-    ${proposal ? `<p class="small">${day(proposal.pickup_date)}</p>${timeline(proposal)}` : ""}
+    ${proposal ? `<p class="small">${day(proposal.pickup_date)}${proposal.calendar_adjusted ? " · 기존 일정을 피한 출발 시각" : ""}</p>${timeline(proposal)}` : ""}
     ${proposal?.booking_deadline_at ? `<p class="small">예약 마감 ${day(proposal.booking_deadline_at)} ${clock(proposal.booking_deadline_at)}</p>` : ""}
     ${proposal?.estimated_return_date ? `<p class="small">예상 반납일 ${day(proposal.estimated_return_date)}</p>` : ""}
     ${candidate.reasons.length ? '<p class="label">판단 근거</p>' + bullets(candidate.reasons) : ""}
@@ -201,6 +209,29 @@ export function plansView(items, filter) {
       empty("calendar", items.length ? "이 상태의 계획이 없습니다" : "저장한 계획이 없습니다", items.length ? "다른 진행 상태를 확인해 보세요." : "후보를 비교하고 방문안을 저장하면 여기에 모여요.")}`);
 }
 
+export function calendarView(items, dates, previous, next, today, source) {
+  const row = (event, start, end) => {
+    const timing = `${Date.parse(event.start_at) < start ? "이전부터" : clock(event.start_at)}–${Date.parse(event.end_at) > end ? "다음 날까지" : Date.parse(event.end_at) === end ? "24:00" : clock(event.end_at)}`;
+    const visit = event.plan_id ? `<a href="/plans/${encodeURIComponent(event.plan_id)}" data-route>계획 열기 <span aria-hidden="true">›</span></a>` : "";
+    return `<li class="agenda-event ${visit ? "agenda-visit" : ""}"><span class="agenda-time">${timing}</span>
+      <strong>${esc(event.title)}</strong>${visit}</li>`;
+  };
+  return section(`<div class="page-head"><h1>내 일정</h1><a class="btn push" href="/plans" data-route>저장한 계획 보기</a></div>
+    <p class="agenda-copy">저장한 방문을 일정에 추가하면, 다음 방문안을 찾을 때 아래 일정과 겹치는 시간을 피합니다.</p>
+    <section class="agenda" aria-label="주간 일정">
+      <header class="agenda-head"><div><h2>${day(dates[0])} – ${day(dates.at(-1))}</h2><span class="small">${esc(source)} · 한국 시간</span></div>
+        <div class="acts" aria-label="주 선택"><a class="btn sm" href="/calendar?week=${previous}" data-route>이전 주</a>
+          <a class="btn sm" href="/calendar" data-route>이번 주</a><a class="btn sm" href="/calendar?week=${next}" data-route>다음 주</a></div></header>
+      ${dates.map((date) => {
+        const start = Date.parse(date + "T00:00:00+09:00");
+        const end = start + 86400000;
+        const matching = items.filter((event) => Date.parse(event.start_at) < end && start < Date.parse(event.end_at));
+        return `<div class="agenda-day ${date === today ? "agenda-today" : ""}"><h3><time datetime="${date}">${day(date)}</time>${date === today ? '<span class="small">오늘</span>' : ""}</h3>
+          ${matching.length ? `<ul>${matching.map((event) => row(event, start, end)).join("")}</ul>` : '<p class="small">일정 없음</p>'}</div>`;
+      }).join("")}
+    </section>`);
+}
+
 function selectField(field, label, value) {
   return `<div class="field"><label for="${field}">${label}</label><select id="${field}" name="${field}">${Object.entries(confirmation[field])
     .map(([key, text]) => `<option value="${key}" ${value === key ? "selected" : ""}>${text}</option>`).join("")}</select></div>`;
@@ -221,6 +252,11 @@ export function planView(plan, warnings, savedMessage) {
       <div class="chips">${pill(plan.plan_status)}${confirmationPill("stock_status", agency.stock_status)}${confirmationPill("booking_status", agency.booking_status)}</div></div></div>
     <div class="cols"><div class="stack">
       <section class="card"><h2>수령 일정</h2><div class="small">${day(plan.pickup_date)}</div>${timeline(plan)}
+        <div class="calendar-actions"><div class="acts">
+          ${canChange && Date.parse(plan.pickup_end_at) > Date.now() ? '<button type="button" class="btn pri" data-action="register-calendar">내 일정에 반영</button>' : ""}
+          <a class="btn" href="/calendar?week=${esc(plan.pickup_date)}" data-route>해당 주 일정 보기</a></div>
+          <div id="calendar-feedback" tabindex="-1" role="status"></div>
+        </div>
         <dl class="facts"><div><dt>수령 담당자</dt><dd>${esc(plan.collector_alias || show(plan.collector_role))}</dd></div>
           <div><dt>확정 수령 시각</dt><dd>${clock(agency.confirmed_pickup_at)}</dd></div></dl>
         ${canChange ? `<details class="form-option"><summary>일정 변경</summary><form id="schedule-form">

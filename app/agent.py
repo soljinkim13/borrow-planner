@@ -218,8 +218,8 @@ def plan_tasks(run: Run):
             run.issue(exc.code, exc.message)
             run.event("planning", "decision", "필수 조회 순서를 서버에서 적용했습니다.", "warning", evidence={"code": exc.code})
     run.tasks = names
-    run.event("planning", "decision", "목록과 장소를 찾고, 자원번호로 상세와 경로를 이어서 조회합니다.",
-              evidence={"order": names + ["get_rental_details", "get_public_holidays", "get_drive_estimate"]})
+    run.event("planning", "decision", "대여처 상세와 등록 일정을 확인하고 이동시간을 계산합니다.",
+              evidence={"order": names + ["get_rental_details", "get_public_holidays", "list_calendar_events", "get_drive_estimate"]})
 
 
 @node("execution")
@@ -303,6 +303,21 @@ def demo_drill_dates(condition, departure, latest):
     return cutoff, return_at.date(), None
 
 
+def calendar_slots(depart, latest, events):
+    blocks = sorted((datetime.fromisoformat(item["start_at"]), datetime.fromisoformat(item["end_at"])) for item in events)
+    cursor = depart
+    for start, end in blocks:
+        if end <= cursor:
+            continue
+        if start >= latest:
+            break
+        if cursor < start:
+            yield cursor, start
+        cursor = max(cursor, end)
+    if cursor < latest:
+        yield cursor, latest
+
+
 def find_visit(run: Run, row: dict, checks: list[str]):
     condition = run.conditions
     _, windows = run.batches[run.attempt]
@@ -348,28 +363,48 @@ def find_visit(run: Run, row: dict, checks: list[str]):
             continue
         origin = {"longitude": run.place.longitude, "latitude": run.place.latitude}
         destination = {"longitude": longitude, "latitude": latitude}
-        route = run.tool("get_drive_estimate", {
-            "origin": origin, "destination": destination, "departure_at": depart.isoformat(),
-        }, candidate_id=row["candidate_id"])
-        if not route:
-            checks.append("자동차 이동시간")
-            continue
-        drive_minutes = math.ceil(route["duration_seconds"] / 60)
-        arrive = depart + timedelta(minutes=drive_minutes)
-        pickup_end = arrive + timedelta(minutes=PICKUP_BUFFER_MIN)
-        if condition.max_drive_min and drive_minutes > condition.max_drive_min:
-            exclusions.append(f"자동차 {drive_minutes}분 예상으로 이동 상한을 넘습니다.")
-            continue
-        if pickup_end > latest:
-            exclusions.append("예상 이동시간과 수령 준비 시간을 합치면 마감 시각을 넘습니다.")
-            continue
-        proposal = VisitProposal(
-            proposal_id=uuid4().hex, candidate_id=row["candidate_id"], pickup_date=arrive.date(),
-            depart_at=depart, arrive_at=arrive, pickup_end_at=pickup_end, drive_minutes=drive_minutes,
-            booking_deadline_at=deadline, estimated_return_date=estimated_return,
-        )
-        run.routing[proposal.proposal_id] = {"origin": origin, "destination": destination}
-        return proposal, []
+        events = run.tool("list_calendar_events", {
+            "start_at": window.start_at.isoformat(), "end_at": min(window.end_at, condition.needed_by).isoformat(),
+        })
+        if events is None:
+            checks.append("내 일정과의 겹침")
+        elif run.request.action == "replan_from_plan":
+            events = [event for event in events if event["plan_id"] != run.request.plan_id]
+        window_rejections = []
+        tried_slot = False
+        for start, end in calendar_slots(depart, latest, events or []):
+            if start.second or start.microsecond:
+                start = start.replace(second=0, microsecond=0) + timedelta(minutes=1)
+            if start + timedelta(minutes=PICKUP_BUFFER_MIN) > end:
+                continue
+            tried_slot = True
+            route = run.tool("get_drive_estimate", {
+                "origin": origin, "destination": destination, "departure_at": start.isoformat(),
+            }, candidate_id=row["candidate_id"])
+            if not route:
+                checks.append("자동차 이동시간")
+                continue
+            drive_minutes = math.ceil(route["duration_seconds"] / 60)
+            arrive = start + timedelta(minutes=drive_minutes)
+            pickup_end = arrive + timedelta(minutes=PICKUP_BUFFER_MIN)
+            if condition.max_drive_min and drive_minutes > condition.max_drive_min:
+                window_rejections.append(f"자동차 {drive_minutes}분 예상으로 이동 상한을 넘습니다.")
+                continue
+            if pickup_end > end:
+                window_rejections.append("등록한 일정과 방문 시간이 겹칩니다." if events else
+                                         "예상 이동시간과 수령 준비 시간을 합치면 마감 시각을 넘습니다.")
+                continue
+            proposal = VisitProposal(
+                proposal_id=uuid4().hex, candidate_id=row["candidate_id"], pickup_date=arrive.date(),
+                depart_at=start, arrive_at=arrive, pickup_end_at=pickup_end, drive_minutes=drive_minutes,
+                booking_deadline_at=deadline, estimated_return_date=estimated_return,
+                calendar_adjusted=bool(events and start > depart),
+            )
+            run.routing[proposal.proposal_id] = {"origin": origin, "destination": destination}
+            return proposal, []
+        if events and not tried_slot:
+            window_rejections.append("등록한 일정을 피할 수 있는 방문 시간이 없습니다.")
+        exclusions.extend(dict.fromkeys(window_rejections))
     return None, exclusions
 
 
@@ -408,6 +443,8 @@ def judge(run: Run):
         if proposal:
             run.proposals.append(proposal)
         explanations = [f"자동차 {proposal.drive_minutes}분 예상", f"수령 준비 {PICKUP_BUFFER_MIN}분 가정"] if proposal else []
+        if proposal and proposal.calendar_adjusted:
+            explanations.append("내 일정이 끝난 뒤로 출발 시간을 조정했습니다.")
         rental_mode = row.get("rental_data_mode", "live")
         geo = run.routing[proposal.proposal_id] if proposal else {
             "destination": {"longitude": row.get("longitude"), "latitude": row.get("latitude")},

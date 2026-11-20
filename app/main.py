@@ -13,8 +13,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
+from pydantic import AwareDatetime
 
 from .agent import PICKUP_BUFFER_MIN, run_chat
+from .calendar import CalendarEvent, CalendarList, CalendarTools, GoogleCalendar, LocalCalendar, Registration
 from .schemas import (
     AgencyConfirmation, ChatRequest, ChatResponse, Context, KST, LogDetail, LogList, Plan, PlanCreate,
     PlanDetail, PlanList, PlanPatch, PlanResult, now,
@@ -38,6 +40,11 @@ def create_app(db_path=None, mode=None):
     base_path = ROOT / ("demo.sqlite3" if selected == "demo" else "live.sqlite3")
     store = Store(Path(db_path or os.getenv("BILLYEOGAYO_DB_PATH") or base_path))
     providers = Providers(selected, eshare_enabled=os.getenv("ESHARE_ENABLED", "false").lower() == "true")
+    calendar = CalendarTools(
+        store, GoogleCalendar() if selected == "live" and os.getenv("BILLYEOGAYO_CALENDAR") == "google" else LocalCalendar(store),
+    )
+    providers.tools[calendar.listing.name] = calendar.listing
+    providers.tools[calendar.registration.name] = calendar.registration
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -66,12 +73,22 @@ def create_app(db_path=None, mode=None):
 
     @app.get("/logs/{session_id}", include_in_schema=False)
     @app.get("/logs", include_in_schema=False)
+    @app.get("/calendar", include_in_schema=False)
     @app.get("/plans/{plan_id}", include_in_schema=False)
     @app.get("/plans", include_in_schema=False)
     @app.get("/", include_in_schema=False)
     def index():
         page = FRONTEND / "index.html"
         return FileResponse(page) if page.is_file() else RedirectResponse("/docs")
+
+    @app.get("/api/calendar", response_model=CalendarList)
+    def list_calendar(start_at: AwareDatetime, end_at: AwareDatetime):
+        return CalendarList(items=calendar_result(calendar.listing.run(start_at=start_at, end_at=end_at)),
+                            source=calendar.provider.source)
+
+    @app.post("/api/calendar", response_model=CalendarEvent)
+    def register_calendar(request: Registration):
+        return calendar_result(calendar.registration.run(plan_id=request.plan_id))
 
     @app.post("/api/chat", response_model=ChatResponse)
     def chat(request: ChatRequest):
@@ -178,6 +195,14 @@ def load_plan(store, plan_id):
     if result is None:
         raise HTTPException(404, "계획을 찾을 수 없습니다.")
     return result
+
+
+def calendar_result(result):
+    if result["ok"]:
+        return result["data"]
+    error = result["error"]
+    status = {"BAD_ARGUMENT": 422, "NOT_FOUND": 404, "BAD_STATE": 409}.get(error["code"], 503)
+    raise HTTPException(status, error["message"])
 
 
 def with_kakao_links(plan: Plan, route: dict | None) -> Plan:

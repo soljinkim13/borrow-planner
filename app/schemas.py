@@ -120,6 +120,7 @@ class VisitProposal(BaseModel):
     drive_minutes: int
     booking_deadline_at: AwareDatetime | None = None
     estimated_return_date: date | None = None
+    calendar_adjusted: bool = False
 
 
 class TraceEvent(BaseModel):

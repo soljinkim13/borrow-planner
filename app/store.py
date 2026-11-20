@@ -45,6 +45,9 @@ class Store:
                 CREATE TABLE IF NOT EXISTS plans (
                     plan_id TEXT PRIMARY KEY, plan_json TEXT NOT NULL, context TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS calendar_plans (
+                    plan_id TEXT PRIMARY KEY
+                );
             """)
 
     def latest_conditions(self, session_id):
@@ -152,7 +155,27 @@ class Store:
 
     def delete_plan(self, plan_id):
         with self.connect(write=True) as db:
+            db.execute("DELETE FROM calendar_plans WHERE plan_id=?", (plan_id,))
             return bool(db.execute("DELETE FROM plans WHERE plan_id=?", (plan_id,)).rowcount)
+
+    def calendar_plans(self):
+        with self.connect() as db:
+            rows = db.execute("""
+                SELECT plans.plan_json FROM calendar_plans
+                JOIN plans ON plans.plan_id=calendar_plans.plan_id
+            """).fetchall()
+        return [Plan.model_validate_json(row[0]) for row in rows]
+
+    def register_calendar_plan(self, plan_id, expected_update):
+        with self.connect(write=True) as db:
+            row = db.execute("SELECT plan_json FROM plans WHERE plan_id=?", (plan_id,)).fetchone()
+            if row is None:
+                raise LookupError
+            plan = Plan.model_validate_json(row[0])
+            if plan.updated_at != expected_update:
+                raise RuntimeError("계획이 변경됐습니다. 최신 계획에서 다시 시도해 주세요.")
+            db.execute("INSERT OR IGNORE INTO calendar_plans VALUES (?)", (plan_id,))
+        return plan
 
 
 def with_reminder(plan: Plan) -> Plan:
